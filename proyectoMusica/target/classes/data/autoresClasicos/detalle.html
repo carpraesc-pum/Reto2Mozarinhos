@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${autor.nombre} + ' · Autores Clásicos'">Detalle Autor</title>
+    <link rel="stylesheet" th:href="@{/css/musica.css}">
+</head>
+<body class="tema-autores">
+
+<header class="cabecera">
+    <div class="contenedor">
+        <a th:href="@{/}" class="logo">Música</a>
+        <nav>
+            <a th:href="@{/festivales}">Festivales</a>
+            <a th:href="@{/bandas}">Bandas</a>
+            <a th:href="@{/instrumentos}">Instrumentos</a>
+            <a th:href="@{/autores}">Autores Clásicos</a>
+        </nav>
+    </div>
+</header>
+
+<main class="contenido">
+    <div class="contenedor">
+
+        <div th:if="${exito}" class="aviso aviso-exito" th:text="${exito}"></div>
+        <div th:if="${error}" class="aviso aviso-error" th:text="${error}"></div>
+
+        <!-- Ficha del autor -->
+        <div class="detalle">
+            <div class="retrato">
+                <img th:if="${autor.tieneImagenValida()}"
+                     th:src="${autor.imagen}"
+                     th:alt="'Retrato de ' + ${autor.nombre}">
+                <div th:unless="${autor.tieneImagenValida()}"
+                     class="inicial"
+                     th:text="${autor.obtenerInicial()}">B</div>
+            </div>
+
+            <div class="detalle-cuerpo">
+                <span class="etiqueta">Autor Clásico</span>
+                <h1 th:text="${autor.nombre}">Nombre</h1>
+                <p class="fechas" th:text="'Nacimiento: ' + ${autor.fechaNacimiento}">Nacimiento</p>
+
+                <div class="datos">
+                    <div class="dato">
+                        <span>Identificador</span>
+                        <strong th:text="'#' + ${autor.id}">#1</strong>
+                    </div>
+                    <div class="dato">
+                        <span>Fecha de nacimiento</span>
+                        <strong th:text="${autor.fechaNacimiento}">1685</strong>
+                    </div>
+                    <div class="dato">
+                        <span>Auditorios asignados</span>
+                        <strong th:text="${#lists.size(conciertos)}">0</strong>
+                    </div>
+                </div>
+
+                <h3>Obras famosas</h3>
+                <p class="detalle-descripcion" th:text="${autor.obrasFamosas}">Obras famosas...</p>
+
+                <div class="botonera">
+                    <a th:href="@{/autores}" class="boton">← Volver al listado</a>
+                    <div>
+                        <a th:href="@{/autores/editar/{id}(id=${autor.id})}" class="boton boton-editar">Editar autor</a>
+                        <form th:action="@{/autores/eliminar/{id}(id=${autor.id})}" method="post" style="display:inline;"
+                              onsubmit="return confirm('¿Seguro que deseas eliminar este autor?');">
+                            <button type="submit" class="boton boton-borrar">Eliminar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Auditorios donde se interpreta este autor (auditorios_autores_clasicos) -->
+        <div style="margin-top: 34px;">
+            <div class="titulo-pagina">
+                <div>
+                    <h2>Auditorios asociados</h2>
+                    <p class="subtitulo">Auditorios donde se interpretan obras de este compositor</p>
+                </div>
+            </div>
+
+            <!-- Formulario para asignar un auditorio -->
+            <form th:action="@{/autores/{id}/asignar-auditorio(id=${autor.id})}" method="post" class="buscador">
+                <select name="idAuditorio" required>
+                    <option value="">Selecciona un auditorio...</option>
+                    <option th:each="aud : ${auditoriosDisponibles}"
+                            th:value="${aud.id}"
+                            th:text="${aud.nombre} + ' (' + ${aud.ciudad} + ' · ' + ${aud.horaConcierto} + ')'"></option>
+                </select>
+                <input type="text" name="obraInterpretada" placeholder="Obra interpretada (ej. Sinfonía n.º 9)" required>
+                <button type="submit" class="boton boton-guardar">+ Asignar auditorio</button>
+            </form>
+
+            <div th:if="${#lists.isEmpty(conciertos)}" class="ficha">
+                <p>Este autor aún no tiene auditorios asignados.</p>
+            </div>
+
+            <div th:unless="${#lists.isEmpty(conciertos)}" class="tabla-envoltorio">
+                <table class="tabla">
+                    <thead>
+                    <tr>
+                        <th>Auditorio</th>
+                        <th>Ciudad</th>
+                        <th>Hora concierto</th>
+                        <th>Obra interpretada</th>
+                        <th class="acciones">Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="c : ${conciertos}">
+                        <td class="nombre-autor" th:text="${c.nombreAuditorio}">Auditorio</td>
+                        <td th:text="${c.ciudadAuditorio}">Ciudad</td>
+                        <td th:text="${c.horaConcierto}">20:00</td>
+                        <td th:text="${c.obraInterpretada}">Obra</td>
+                        <td class="acciones">
+                            <form th:action="@{/autores/{id}/quitar-auditorio/{idAud}(id=${autor.id}, idAud=${c.idAuditorio})}"
+                                  method="post" style="display:inline;">
+                                <button type="submit" class="boton boton-pequeno boton-borrar">Quitar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<footer class="pie">
+    <div class="contenedor">Proyecto Grupal · Música — Módulo de Autores Clásicos</div>
+</footer>
+
+</body>
+</html>
