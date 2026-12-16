@@ -1,7 +1,6 @@
 package com.mozarinhos.proyectoMusica.bandas.repositorio
 
-import com.mozarinhos.proyectoMusica.db.DatabaseConnection
-import com.mozarinhos.proyectoMusica.escenarios.modelo.Escenarios
+import com.mozarinhos.proyectoMusica.bandas.modelo.Escenarios
 
 class EscenarioDao {
 

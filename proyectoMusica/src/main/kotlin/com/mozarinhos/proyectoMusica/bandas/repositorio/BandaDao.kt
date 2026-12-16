@@ -1,7 +1,6 @@
 package com.mozarinhos.proyectoMusica.bandas.repositorio
 
 import com.mozarinhos.proyectoMusica.bandas.modelo.Bandas
-import com.mozarinhos.proyectoMusica.db.DatabaseConnection
 import java.sql.Connection
 import java.sql.Types
 

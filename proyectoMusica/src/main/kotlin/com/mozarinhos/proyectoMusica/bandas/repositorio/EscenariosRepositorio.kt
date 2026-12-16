@@ -1,6 +1,8 @@
 package com.mozarinhos.proyectoMusica.bandas.repositorio
 
-import com.mozarinhos.proyectoMusica.escenarios.modelo.Escenarios
+import com.mozarinhos.proyectoMusica.bandas.modelo.Escenarios
+import kotlin.collections.find
+import kotlin.collections.toMutableList
 
 class EscenariosRepositorio(
     private val escenarioDao: EscenarioDao = EscenarioDao()

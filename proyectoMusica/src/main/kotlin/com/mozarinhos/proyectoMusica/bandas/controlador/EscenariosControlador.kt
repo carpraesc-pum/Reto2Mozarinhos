@@ -1,6 +1,6 @@
 package com.mozarinhos.proyectoMusica.bandas.controlador
 
-import com.mozarinhos.proyectoMusica.escenarios.servicio.EscenariosServicio
+import com.mozarinhos.proyectoMusica.bandas.servicio.EscenariosServicio
 
 class EscenariosControlador(
     private val servicio: EscenariosServicio = EscenariosServicio()

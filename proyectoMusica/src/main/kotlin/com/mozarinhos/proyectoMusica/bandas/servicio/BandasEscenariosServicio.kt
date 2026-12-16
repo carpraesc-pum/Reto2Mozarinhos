@@ -1,7 +1,7 @@
 package com.mozarinhos.proyectoMusica.bandas.servicio
 
-import com.mozarinhos.proyectoMusica.bandasEscenarios.modelo.BandaEscenario
-import com.mozarinhos.proyectoMusica.bandasEscenarios.repositorio.BandaEscenarioDao
+import com.mozarinhos.proyectoMusica.bandas.modelo.BandaEscenario
+import com.mozarinhos.proyectoMusica.bandas.repositorio.BandaEscenarioDao
 
 class BandasEscenariosServicio(
     private val dao: BandaEscenarioDao = BandaEscenarioDao()

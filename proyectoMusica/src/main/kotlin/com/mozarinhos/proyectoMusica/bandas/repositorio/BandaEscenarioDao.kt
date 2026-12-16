@@ -1,7 +1,6 @@
 package com.mozarinhos.proyectoMusica.bandas.repositorio
 
-import com.mozarinhos.proyectoMusica.bandasEscenarios.modelo.BandaEscenario
-import com.mozarinhos.proyectoMusica.db.DatabaseConnection
+import com.mozarinhos.proyectoMusica.bandas.modelo.BandaEscenario
 import java.sql.SQLException
 
 class BandaEscenarioDao {
