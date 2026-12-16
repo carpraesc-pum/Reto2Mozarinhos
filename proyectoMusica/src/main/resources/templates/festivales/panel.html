@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+  @author: Carlos Prada Escortell
+  Festivales, Patrocinadores, Festivales_Patrocinadores, Festivales_Bandas
+  Panel de gestión: acceso a las 4 tablas y botón del informe PDF
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{festivales/fragmentos :: head('Panel de gestión')}"></head>
+<body class="tema-festivales">
+<header th:replace="~{festivales/fragmentos :: cabecera}"></header>
+
+<main class="contenido">
+    <div class="contenedor">
+        <div class="titulo-pagina">
+            <div>
+                <h1>Panel de gestión</h1>
+                <p class="subtitulo">Carlos Prada Escortell · Festivales y Patrocinadores</p>
+            </div>
+            <div>
+                <a th:href="@{/}" class="boton boton-secundario">Volver al inicio</a>
+                <a th:href="@{/festivales/informe}" target="_blank" class="boton boton-principal">Generar informe PDF</a>
+            </div>
+        </div>
+
+        <div class="tarjetas">
+            <a th:href="@{/festivales}" class="tarjeta-entidad">
+                Festivales
+                <span class="autor" th:text="${totalFestivales} + ' registros · tabla principal'"></span>
+            </a>
+            <a th:href="@{/festivales/patrocinadores}" class="tarjeta-entidad">
+                Patrocinadores
+                <span class="autor" th:text="${totalPatrocinadores} + ' registros · tabla secundaria'"></span>
+            </a>
+            <a th:href="@{/festivales/patrocinios}" class="tarjeta-entidad">
+                Patrocinios
+                <span class="autor" th:text="${totalPatrocinios} + ' registros · festivales ↔ patrocinadores'"></span>
+            </a>
+            <a th:href="@{/festivales/actuaciones}" class="tarjeta-entidad">
+                Actuaciones
+                <span class="autor" th:text="${totalActuaciones} + ' registros · festivales ↔ bandas'"></span>
+            </a>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{festivales/fragmentos :: pie}"></footer>
+</body>
+</html>

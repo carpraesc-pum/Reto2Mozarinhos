@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!--
+  @author: Carlos Prada Escortell
+  Festivales, Patrocinadores, Festivales_Patrocinadores, Festivales_Bandas
+  Alta (con <select> por nombre) o edición (solo el importe) de un patrocinio
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{festivales/fragmentos :: head(${titulo})}"></head>
+<body class="tema-festivales">
+<header th:replace="~{festivales/fragmentos :: cabecera}"></header>
+
+<main class="contenido estrecho">
+    <div class="contenedor">
+        <div class="titulo-pagina"><h1 th:text="${titulo}">Patrocinio</h1></div>
+        <div class="aviso aviso-error" th:if="${error}" th:text="${error}"></div>
+
+        <!-- Alta: se elige festival y patrocinador por su nombre -->
+        <form th:unless="${modoEdicion}" th:action="@{/festivales/patrocinios/guardar}" th:object="${patrocinio}" method="post" class="ficha">
+            <div class="campo">
+                <label for="idFestival">Festival</label>
+                <select th:field="*{idFestival}" required>
+                    <option value="0">-- Elige festival --</option>
+                    <option th:each="f : ${festivales}" th:value="${f.id}" th:text="${f.nombre}"></option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="idPatrocinador">Patrocinador</label>
+                <select th:field="*{idPatrocinador}" required>
+                    <option value="0">-- Elige patrocinador --</option>
+                    <option th:each="p : ${patrocinadores}" th:value="${p.id}" th:text="${p.nombre}"></option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="importe">Importe (€)</label>
+                <input type="number" th:field="*{importe}" min="0.01" step="0.01" required>
+            </div>
+            <div class="botonera">
+                <a th:href="@{/festivales/patrocinios}" class="boton boton-secundario">Cancelar</a>
+                <button type="submit" class="boton boton-guardar">Guardar</button>
+            </div>
+        </form>
+
+        <!-- Edición: solo se puede cambiar el importe, los IDs van ocultos -->
+        <form th:if="${modoEdicion}" th:action="@{/festivales/patrocinios/actualizar}" th:object="${patrocinio}" method="post" class="ficha">
+            <input type="hidden" th:field="*{idFestival}">
+            <input type="hidden" th:field="*{idPatrocinador}">
+            <div class="datos">
+                <div class="dato"><span>Festival</span><strong th:text="${nombreFestival}"></strong></div>
+                <div class="dato"><span>Patrocinador</span><strong th:text="${nombrePatrocinador}"></strong></div>
+            </div>
+            <div class="campo">
+                <label for="importe">Importe (€)</label>
+                <input type="number" th:field="*{importe}" min="0.01" step="0.01" required>
+            </div>
+            <div class="botonera">
+                <a th:href="@{/festivales/patrocinios}" class="boton boton-secundario">Cancelar</a>
+                <button type="submit" class="boton boton-guardar">Guardar</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{festivales/fragmentos :: pie}"></footer>
+</body>
+</html>

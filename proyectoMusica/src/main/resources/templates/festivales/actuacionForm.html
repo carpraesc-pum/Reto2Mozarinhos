@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!--
+  @author: Carlos Prada Escortell
+  Festivales, Patrocinadores, Festivales_Patrocinadores, Festivales_Bandas
+  Alta (con <select> por nombre) o edición (solo fecha y caché) de una actuación
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{festivales/fragmentos :: head(${titulo})}"></head>
+<body class="tema-festivales">
+<header th:replace="~{festivales/fragmentos :: cabecera}"></header>
+
+<main class="contenido estrecho">
+    <div class="contenedor">
+        <div class="titulo-pagina"><h1 th:text="${titulo}">Actuación</h1></div>
+        <div class="aviso aviso-error" th:if="${error}" th:text="${error}"></div>
+
+        <!-- Alta: se elige festival y banda por su nombre -->
+        <form th:unless="${modoEdicion}" th:action="@{/festivales/actuaciones/guardar}" th:object="${actuacion}" method="post" class="ficha">
+            <div class="campo">
+                <label for="idFestival">Festival</label>
+                <select th:field="*{idFestival}" required>
+                    <option value="0">-- Elige festival --</option>
+                    <option th:each="f : ${festivales}" th:value="${f.id}" th:text="${f.nombre}"></option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="idBanda">Banda</label>
+                <select th:field="*{idBanda}" required>
+                    <option value="0">-- Elige banda --</option>
+                    <option th:each="b : ${bandas}" th:value="${b.id}" th:text="${b.nombre}"></option>
+                </select>
+            </div>
+            <div class="fila-dos">
+                <div class="campo">
+                    <label for="fechaActuacion">Fecha de actuación</label>
+                    <input type="date" th:field="*{fechaActuacion}" required>
+                </div>
+                <div class="campo">
+                    <label for="cache">Caché (€)</label>
+                    <input type="number" th:field="*{cache}" min="0" step="0.01" required>
+                </div>
+            </div>
+            <div class="botonera">
+                <a th:href="@{/festivales/actuaciones}" class="boton boton-secundario">Cancelar</a>
+                <button type="submit" class="boton boton-guardar">Guardar</button>
+            </div>
+        </form>
+
+        <!-- Edición: solo fecha y caché, los IDs van ocultos -->
+        <form th:if="${modoEdicion}" th:action="@{/festivales/actuaciones/actualizar}" th:object="${actuacion}" method="post" class="ficha">
+            <input type="hidden" th:field="*{idFestival}">
+            <input type="hidden" th:field="*{idBanda}">
+            <div class="datos">
+                <div class="dato"><span>Festival</span><strong th:text="${nombreFestival}"></strong></div>
+                <div class="dato"><span>Banda</span><strong th:text="${nombreBanda}"></strong></div>
+            </div>
+            <div class="fila-dos">
+                <div class="campo">
+                    <label for="fechaActuacion">Fecha de actuación</label>
+                    <input type="date" th:field="*{fechaActuacion}" required>
+                </div>
+                <div class="campo">
+                    <label for="cache">Caché (€)</label>
+                    <input type="number" th:field="*{cache}" min="0" step="0.01" required>
+                </div>
+            </div>
+            <div class="botonera">
+                <a th:href="@{/festivales/actuaciones}" class="boton boton-secundario">Cancelar</a>
+                <button type="submit" class="boton boton-guardar">Guardar</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{festivales/fragmentos :: pie}"></footer>
+</body>
+</html>
