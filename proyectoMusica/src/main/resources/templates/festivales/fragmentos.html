@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!--
+  @author: Carlos Prada Escortell
+  Festivales, Patrocinadores, Festivales_Patrocinadores, Festivales_Bandas
+  Trozos reutilizables (th:fragment): <head>, cabecera con menú, avisos y pie
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' · Festivales'">Festivales</title>
+    <link rel="stylesheet" th:href="@{/musica.css}">
+</head>
+<body>
+
+<header class="cabecera" th:fragment="cabecera">
+    <div class="contenedor">
+        <a th:href="@{/}" class="logo">Mozarinhos</a>
+        <nav>
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/festivales/panel}">Panel</a>
+            <a th:href="@{/festivales}">Festivales</a>
+            <a th:href="@{/festivales/patrocinadores}">Patrocinadores</a>
+            <a th:href="@{/festivales/patrocinios}">Patrocinios</a>
+            <a th:href="@{/festivales/actuaciones}">Actuaciones</a>
+        </nav>
+    </div>
+</header>
+
+<th:block th:fragment="avisos">
+    <div class="aviso aviso-exito" th:if="${mensaje}" th:text="${mensaje}"></div>
+    <div class="aviso aviso-error" th:if="${error}" th:text="${error}"></div>
+</th:block>
+
+<footer class="pie" th:fragment="pie">Festivales y Patrocinadores · Carlos Prada Escortell</footer>
+
+</body>
+</html>

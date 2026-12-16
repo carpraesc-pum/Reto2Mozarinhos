@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+  @author: Carlos Prada Escortell
+  Festivales, Patrocinadores, Festivales_Patrocinadores, Festivales_Bandas
+  Listado de la intermedia festivales_patrocinadores (JOIN: nombres, no IDs)
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{festivales/fragmentos :: head('Patrocinios')}"></head>
+<body class="tema-festivales">
+<header th:replace="~{festivales/fragmentos :: cabecera}"></header>
+
+<main class="contenido">
+    <div class="contenedor">
+        <div class="titulo-pagina">
+            <div>
+                <h1>Patrocinios</h1>
+                <p class="subtitulo">Qué patrocinador aporta dinero a cada festival</p>
+            </div>
+            <div>
+                <a th:href="@{/festivales/panel}" class="boton boton-secundario">Volver al panel</a>
+                <a th:href="@{/festivales/patrocinios/nuevo}" class="boton boton-principal">Nuevo patrocinio</a>
+            </div>
+        </div>
+
+        <th:block th:replace="~{festivales/fragmentos :: avisos}"></th:block>
+
+        <div class="aviso aviso-info" th:if="${patrocinios.isEmpty()}">No hay patrocinios registrados.</div>
+
+        <div class="tabla-envoltorio" th:unless="${patrocinios.isEmpty()}">
+            <table class="tabla">
+                <thead>
+                <tr><th>Festival</th><th>Patrocinador</th><th>Sector</th><th>Importe</th><th></th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="p : ${patrocinios}">
+                    <td class="nombre-autor" th:text="${p.nombreFestival}"></td>
+                    <td th:text="${p.nombrePatrocinador}"></td>
+                    <td><span class="etiqueta" th:text="${p.sector}"></span></td>
+                    <td th:text="${#numbers.formatDecimal(p.importe, 1, 'POINT', 2, 'COMMA')} + ' €'"></td>
+                    <td class="acciones">
+                        <a th:href="@{/festivales/patrocinios/editar/{f}/{p}(f=${p.idFestival},p=${p.idPatrocinador})}" class="boton boton-pequeno boton-editar">Editar</a>
+                        <a th:href="@{/festivales/patrocinios/borrar/{f}/{p}(f=${p.idFestival},p=${p.idPatrocinador})}" class="boton boton-pequeno boton-borrar">Borrar</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{festivales/fragmentos :: pie}"></footer>
+</body>
+</html>

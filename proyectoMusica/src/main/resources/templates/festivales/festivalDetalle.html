@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!--
+  @author: Carlos Prada Escortell
+  Festivales, Patrocinadores, Festivales_Patrocinadores, Festivales_Bandas
+  Detalle de un festival con su foto, sus patrocinadores y sus bandas
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{festivales/fragmentos :: head(${festival.nombre})}"></head>
+<body class="tema-festivales">
+<header th:replace="~{festivales/fragmentos :: cabecera}"></header>
+
+<main class="contenido estrecho">
+    <div class="contenedor">
+        <article class="detalle">
+            <img th:if="${!#strings.isEmpty(festival.foto)}"
+                 th:src="@{/img/festivales/{foto}(foto=${festival.foto})}"
+                 th:alt="${festival.nombre}" class="detalle-foto"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="sin-foto" th:style="${#strings.isEmpty(festival.foto)} ? '' : 'display: none;'">Sin imagen</div>
+
+            <div class="detalle-cuerpo">
+                <span class="etiqueta" th:text="${festival.categoria}"></span>
+                <h1 th:text="${festival.nombre}"></h1>
+                <p class="detalle-descripcion" th:text="${festival.descripcion}"></p>
+
+                <div class="datos">
+                    <div class="dato"><span>ID</span><strong th:text="${festival.id}"></strong></div>
+                    <div class="dato"><span>Ciudad</span><strong th:text="${festival.ciudad}"></strong></div>
+                    <div class="dato"><span>Asistentes</span><strong th:text="${#numbers.formatInteger(festival.asistentes, 1, 'POINT')}"></strong></div>
+                    <div class="dato"><span>Precio abono</span><strong th:text="${#numbers.formatDecimal(festival.precioAbono, 1, 'POINT', 2, 'COMMA')} + ' €'"></strong></div>
+                </div>
+
+                <h3>Patrocinadores</h3>
+                <p class="subtitulo" th:if="${patrocinios.isEmpty()}">Este festival no tiene patrocinadores.</p>
+                <div class="tabla-envoltorio" th:unless="${patrocinios.isEmpty()}">
+                    <table class="tabla" style="min-width: 0">
+                        <thead><tr><th>Patrocinador</th><th>Sector</th><th>Importe</th></tr></thead>
+                        <tbody>
+                        <tr th:each="p : ${patrocinios}">
+                            <td><a th:href="@{/festivales/patrocinadores/{id}(id=${p.idPatrocinador})}" th:text="${p.nombrePatrocinador}"></a></td>
+                            <td th:text="${p.sector}"></td>
+                            <td th:text="${#numbers.formatDecimal(p.importe, 1, 'POINT', 2, 'COMMA')} + ' €'"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 style="margin-top: 22px">Bandas que actúan</h3>
+                <p class="subtitulo" th:if="${actuaciones.isEmpty()}">Este festival no tiene bandas asignadas.</p>
+                <div class="tabla-envoltorio" th:unless="${actuaciones.isEmpty()}">
+                    <table class="tabla" style="min-width: 0">
+                        <thead><tr><th>Banda</th><th>Fecha</th><th>Caché</th></tr></thead>
+                        <tbody>
+                        <tr th:each="a : ${actuaciones}">
+                            <td th:text="${a.nombreBanda}"></td>
+                            <td th:text="${a.fechaFormateada}"></td>
+                            <td th:text="${#numbers.formatDecimal(a.cache, 1, 'POINT', 2, 'COMMA')} + ' €'"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="botonera">
+                    <a th:href="@{/festivales}" class="boton boton-secundario">Volver al listado</a>
+                    <a th:href="@{/festivales/editar/{id}(id=${festival.id})}" class="boton boton-editar">Editar</a>
+                </div>
+            </div>
+        </article>
+    </div>
+</main>
+
+<footer th:replace="~{festivales/fragmentos :: pie}"></footer>
+</body>
+</html>
