@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!--
+  @author: Lucas Palermo Andreu
+  Autores_Clasicos, Auditorios, Auditorios_Autores_Clasicos, Auditorios_Festivales
+  Página común de confirmación antes de borrar (el borrado se envía por POST)
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{autores/fragmentos :: head(${titulo})}"></head>
+<body class="tema-autores">
+<header th:replace="~{autores/fragmentos :: cabecera}"></header>
+
+<main class="contenido estrecho">
+    <div class="contenedor">
+        <div class="ficha error-caja">
+            <div class="clave">?</div>
+            <h1 th:text="${titulo}">Borrar</h1>
+            <p th:text="${mensaje}"></p>
+            <p class="subtitulo" th:text="${detalle}"></p>
+            <form th:action="@{${accion}}" method="post">
+                <div class="botonera" style="justify-content: center">
+                    <a th:href="@{${volver}}" class="boton boton-secundario">Cancelar</a>
+                    <button type="submit" class="boton boton-borrar">Sí, borrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{autores/fragmentos :: pie}"></footer>
+</body>
+</html>

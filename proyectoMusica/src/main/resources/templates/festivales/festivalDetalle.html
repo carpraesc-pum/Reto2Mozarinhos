@@ -24,7 +24,6 @@
                 <p class="detalle-descripcion" th:text="${festival.descripcion}"></p>
 
                 <div class="datos">
-                    <div class="dato"><span>ID</span><strong th:text="${festival.id}"></strong></div>
                     <div class="dato"><span>Ciudad</span><strong th:text="${festival.ciudad}"></strong></div>
                     <div class="dato"><span>Asistentes</span><strong th:text="${#numbers.formatInteger(festival.asistentes, 1, 'POINT')}"></strong></div>
                     <div class="dato"><span>Precio abono</span><strong th:text="${#numbers.formatDecimal(festival.precioAbono, 1, 'POINT', 2, 'COMMA')} + ' €'"></strong></div>

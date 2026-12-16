@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!--
+  @author: Lucas Palermo Andreu
+  Autores_Clasicos, Auditorios, Auditorios_Autores_Clasicos, Auditorios_Festivales
+  Página de error cuando un ID no existe o no es válido
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{autores/fragmentos :: head('Error')}"></head>
+<body class="tema-autores">
+<header th:replace="~{autores/fragmentos :: cabecera}"></header>
+
+<main class="contenido estrecho">
+    <div class="contenedor">
+        <div class="ficha error-caja">
+            <div class="codigo">!</div>
+            <h1>No encontrado</h1>
+            <p th:text="${mensajeError}"></p>
+            <div class="botonera" style="justify-content: center">
+                <a th:href="@{/autores/panel}" class="boton boton-secundario">Volver al panel</a>
+                <a th:href="@{/}" class="boton">Volver al inicio</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{autores/fragmentos :: pie}"></footer>
+</body>
+</html>

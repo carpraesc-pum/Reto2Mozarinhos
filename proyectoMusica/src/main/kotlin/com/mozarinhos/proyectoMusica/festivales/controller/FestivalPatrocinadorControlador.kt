@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.servlet.mvc.support.RedirectAttributes
 
-// CRUD de la  intermedia FESTIVALES_PATROCINADORES
+// CRUD de la intermedia Festival_Patrocinador
 @Controller
 class FestivalPatrocinadorControlador(
     private val festivalPatrocinadorService: FestivalPatrocinadorService,

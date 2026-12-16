@@ -1,14 +1,16 @@
 /**
  * @author: Lucia Troncho Ortí
- * Instrumentos, Tiendas
+ * Instrumentos, Tiendas, Tiendas_Instrumentos, Tiendas_Patrocinadores
  */
 package com.mozarinhos.proyectoMusica.instrumentos.model
 
+// MODELO: representa una fila de la tabla TIENDAS. Solo guarda datos, no tiene lógica.
+// Todos los campos tienen valor por defecto para que el formulario (th:object) pueda crear uno vacío.
 data class Tienda(
-    val id_tienda: Int = 0,
-    val nombre: String = "",
-    val ciudad: String = "",
-    val anioApertura: Int = 0,
-    val email: String = "",
-    val foto: String? = null
+    var id: Int = 0,
+    var nombre: String = "",
+    var ciudad: String = "",
+    var anioApertura: Int = 0,
+    var email: String = "",
+    var foto: String = ""
 )

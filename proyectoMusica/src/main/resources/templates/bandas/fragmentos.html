@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!--
+  @author: Fabio Zamudio Grimaldo
+  Bandas, Escenarios, Bandas_Escenarios, Instrumentos_Banda
+  Trozos reutilizables (th:fragment): <head>, cabecera con menú, avisos y pie
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' · Bandas'">Bandas</title>
+    <link rel="stylesheet" th:href="@{/musica.css}">
+</head>
+<body>
+
+<header class="cabecera" th:fragment="cabecera">
+    <div class="contenedor">
+        <a th:href="@{/}" class="logo">Mozarinhos</a>
+        <nav>
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/bandas/panel}">Panel</a>
+            <a th:href="@{/bandas}">Bandas</a>
+            <a th:href="@{/bandas/escenarios}">Escenarios</a>
+            <a th:href="@{/bandas/bandas-escenarios}">Bandas en escenarios</a>
+            <a th:href="@{/bandas/instrumentos-banda}">Instrumentos de bandas</a>
+        </nav>
+    </div>
+</header>
+
+<th:block th:fragment="avisos">
+    <div class="aviso aviso-exito" th:if="${mensaje}" th:text="${mensaje}"></div>
+    <div class="aviso aviso-error" th:if="${error}" th:text="${error}"></div>
+</th:block>
+
+<footer class="pie" th:fragment="pie">Bandas · Fabio Zamudio Grimaldo</footer>
+
+</body>
+</html>

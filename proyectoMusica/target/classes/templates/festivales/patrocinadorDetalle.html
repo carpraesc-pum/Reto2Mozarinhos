@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+  @author: Carlos Prada Escortell
+  Festivales, Patrocinadores, Festivales_Patrocinadores, Festivales_Bandas
+  Detalle de un patrocinador con su foto y los festivales que patrocina
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{festivales/fragmentos :: head(${patrocinador.nombre})}"></head>
+<body class="tema-festivales">
+<header th:replace="~{festivales/fragmentos :: cabecera}"></header>
+
+<main class="contenido estrecho">
+    <div class="contenedor">
+        <article class="detalle">
+            <img th:if="${!#strings.isEmpty(patrocinador.foto)}"
+                 th:src="@{/img/festivales/patrocinadores/{foto}(foto=${patrocinador.foto})}"
+                 th:alt="${patrocinador.nombre}" class="detalle-foto"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="sin-foto" th:style="${#strings.isEmpty(patrocinador.foto)} ? '' : 'display: none;'">Sin imagen</div>
+
+            <div class="detalle-cuerpo">
+                <span class="etiqueta" th:text="${patrocinador.sector}"></span>
+                <h1 th:text="${patrocinador.nombre}"></h1>
+
+                <div class="datos">
+                    <div class="dato"><span>País</span><strong th:text="${patrocinador.pais}"></strong></div>
+                    <div class="dato"><span>Aportación anual</span><strong th:text="${#numbers.formatDecimal(patrocinador.aportacionAnual, 1, 'POINT', 2, 'COMMA')} + ' €'"></strong></div>
+                </div>
+
+                <h3>Festivales que patrocina</h3>
+                <p class="subtitulo" th:if="${patrocinios.isEmpty()}">Todavía no patrocina ningún festival.</p>
+                <div class="tabla-envoltorio" th:unless="${patrocinios.isEmpty()}">
+                    <table class="tabla" style="min-width: 0">
+                        <thead><tr><th>Festival</th><th>Importe</th></tr></thead>
+                        <tbody>
+                        <tr th:each="fp : ${patrocinios}">
+                            <td><a th:href="@{/festivales/{id}(id=${fp.idFestival})}" th:text="${fp.nombreFestival}"></a></td>
+                            <td th:text="${#numbers.formatDecimal(fp.importe, 1, 'POINT', 2, 'COMMA')} + ' €'"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="botonera">
+                    <a th:href="@{/festivales/patrocinadores}" class="boton boton-secundario">Volver al listado</a>
+                    <a th:href="@{/festivales/patrocinadores/editar/{id}(id=${patrocinador.id})}" class="boton boton-editar">Editar</a>
+                </div>
+            </div>
+        </article>
+    </div>
+</main>
+
+<footer th:replace="~{festivales/fragmentos :: pie}"></footer>
+</body>
+</html>

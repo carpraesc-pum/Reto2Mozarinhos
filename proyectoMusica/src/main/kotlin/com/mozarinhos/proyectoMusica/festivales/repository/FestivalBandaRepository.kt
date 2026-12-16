@@ -15,12 +15,12 @@ import org.springframework.stereotype.Repository
 @Repository
 class FestivalBandaRepository(private val jdbcClient: JdbcClient) {
 
-    // RowMapper:  convierte cada fila del ResultSet en un objeto Kotlin
+    // RowMapper: convierte cada fila del ResultSet en un objeto Kotlin
     private val mapper = RowMapper<FestivalBanda> { rs, _ ->
         FestivalBanda(
-            idFestival = rs.getInt("id_festival"),
-            idBanda = rs.getInt("id_banda"),
-            fechaActuacion = rs.getString("fecha_actuacion"),
+            idFestival = rs.getInt("idFestivales"),
+            idBanda = rs.getInt("idBandas"),
+            fechaActuacion = rs.getString("fechaActuacion") ?: "",
             cache = rs.getDouble("cache")
         )
     }
@@ -32,7 +32,7 @@ class FestivalBandaRepository(private val jdbcClient: JdbcClient) {
             nombreFestival = rs.getString("nombre_festival"),
             idBanda = rs.getInt("id_banda"),
             nombreBanda = rs.getString("nombre_banda"),
-            fechaActuacion = rs.getString("fecha_actuacion"),
+            fechaActuacion = rs.getString("fecha_actuacion") ?: "",
             cache = rs.getDouble("cache")
         )
     }
@@ -41,13 +41,13 @@ class FestivalBandaRepository(private val jdbcClient: JdbcClient) {
     fun findAllVista(): List<FestivalBandaVista> =
         jdbcClient.sql(
             """
-            SELECT fb.id_festival, f.nombre AS nombre_festival,
-                   fb.id_banda, b.nombre AS nombre_banda,
-                   fb.fecha_actuacion, fb.cache
-            FROM festivales_bandas fb
-            JOIN festivales f ON f.id = fb.id_festival
-            JOIN bandas b ON b.id = fb.id_banda
-            ORDER BY f.nombre, fb.fecha_actuacion
+            SELECT fb.idFestivales AS id_festival, f.nombre AS nombre_festival,
+                   fb.idBandas AS id_banda, b.nombre AS nombre_banda,
+                   fb.fechaActuacion AS fecha_actuacion, fb.cache
+            FROM festival_banda fb
+            JOIN festivales f ON f.id = fb.idFestivales
+            JOIN bandas b ON b.id = fb.idBandas
+            ORDER BY f.nombre, fb.fechaActuacion
             """
         )
             .query(mapperVista)
@@ -57,13 +57,13 @@ class FestivalBandaRepository(private val jdbcClient: JdbcClient) {
     fun findVistaByFestival(idFestival: Int): List<FestivalBandaVista> =
         jdbcClient.sql(
             """
-            SELECT fb.id_festival, f.nombre AS nombre_festival,
-                   fb.id_banda, b.nombre AS nombre_banda,
-                   fb.fecha_actuacion, fb.cache
-            FROM festivales_bandas fb
-            JOIN festivales f ON f.id = fb.id_festival
-            JOIN bandas b ON b.id = fb.id_banda
-            WHERE fb.id_festival = :idFestival ORDER BY fb.fecha_actuacion
+            SELECT fb.idFestivales AS id_festival, f.nombre AS nombre_festival,
+                   fb.idBandas AS id_banda, b.nombre AS nombre_banda,
+                   fb.fechaActuacion AS fecha_actuacion, fb.cache
+            FROM festival_banda fb
+            JOIN festivales f ON f.id = fb.idFestivales
+            JOIN bandas b ON b.id = fb.idBandas
+            WHERE fb.idFestivales = :idFestival ORDER BY fb.fechaActuacion
             """
         )
             .param("idFestival", idFestival)
@@ -72,7 +72,7 @@ class FestivalBandaRepository(private val jdbcClient: JdbcClient) {
 
     // Busca una fila por su clave; devuelve null si no existe
     fun findById(idFestival: Int, idBanda: Int): FestivalBanda? =
-        jdbcClient.sql("SELECT * FROM festivales_bandas WHERE id_festival = :idFestival AND id_banda = :idBanda")
+        jdbcClient.sql("SELECT * FROM festival_banda WHERE idFestivales = :idFestival AND idBandas = :idBanda")
             .param("idFestival", idFestival)
             .param("idBanda", idBanda)
             .query(mapper)
@@ -96,7 +96,7 @@ class FestivalBandaRepository(private val jdbcClient: JdbcClient) {
     fun insert(fb: FestivalBanda): Int =
         jdbcClient.sql(
             """
-            INSERT INTO festivales_bandas (id_festival, id_banda, fecha_actuacion, cache)
+            INSERT INTO festival_banda (idFestivales, idBandas, fechaActuacion, cache)
             VALUES (:idFestival, :idBanda, :fechaActuacion, :cache)
             """
         )
@@ -110,8 +110,8 @@ class FestivalBandaRepository(private val jdbcClient: JdbcClient) {
     fun updateDatos(fb: FestivalBanda): Int =
         jdbcClient.sql(
             """
-            UPDATE festivales_bandas SET fecha_actuacion = :fechaActuacion, cache = :cache
-            WHERE id_festival = :idFestival AND id_banda = :idBanda
+            UPDATE festival_banda SET fechaActuacion = :fechaActuacion, cache = :cache
+            WHERE idFestivales = :idFestival AND idBandas = :idBanda
             """
         )
             .param("fechaActuacion", fb.fechaActuacion)
@@ -122,18 +122,18 @@ class FestivalBandaRepository(private val jdbcClient: JdbcClient) {
 
     // Borra una relación concreta usando la clave compuesta (los 2 IDs)
     fun delete(idFestival: Int, idBanda: Int): Int =
-        jdbcClient.sql("DELETE FROM festivales_bandas WHERE id_festival = :idFestival AND id_banda = :idBanda")
+        jdbcClient.sql("DELETE FROM festival_banda WHERE idFestivales = :idFestival AND idBandas = :idBanda")
             .param("idFestival", idFestival)
             .param("idBanda", idBanda)
             .update()
 
     // Borra todas las filas de un festival (para no dejar huérfanos)
     fun deleteByFestival(idFestival: Int): Int =
-        jdbcClient.sql("DELETE FROM festivales_bandas WHERE id_festival = :idFestival")
+        jdbcClient.sql("DELETE FROM festival_banda WHERE idFestivales = :idFestival")
             .param("idFestival", idFestival)
             .update()
 
     // Vacía la tabla entera (se usa al reimportar el CSV)
     fun deleteAll(): Int =
-        jdbcClient.sql("DELETE FROM festivales_bandas").update()
+        jdbcClient.sql("DELETE FROM festival_banda").update()
 }

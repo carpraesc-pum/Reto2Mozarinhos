@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!--
+  @author: Lucia Troncho Ortí
+  Instrumentos, Tiendas, Tiendas_Instrumentos, Tiendas_Patrocinadores
+  Listado de la intermedia tiendas_patrocinadores (JOIN: nombres, no IDs)
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{instrumentos/fragmentos :: head('Patrocinios de tiendas')}"></head>
+<body class="tema-instrumentos">
+<header th:replace="~{instrumentos/fragmentos :: cabecera}"></header>
+
+<main class="contenido">
+    <div class="contenedor">
+        <div class="titulo-pagina">
+            <div>
+                <h1>Patrocinios de tiendas</h1>
+                <p class="subtitulo">Tienda ↔ Patrocinador</p>
+            </div>
+            <div>
+                <a th:href="@{/instrumentos/panel}" class="boton boton-secundario">Volver al panel</a>
+                <a th:href="@{/tiendas-patrocinadores/nuevo}" class="boton boton-principal">Nueva relación</a>
+            </div>
+        </div>
+
+        <th:block th:replace="~{instrumentos/fragmentos :: avisos}"></th:block>
+
+        <div class="aviso aviso-info" th:if="${lista.isEmpty()}">No hay relaciones registradas.</div>
+
+        <div class="tabla-envoltorio" th:unless="${lista.isEmpty()}">
+            <table class="tabla">
+                <thead><tr><th>Tienda</th><th>Patrocinador</th><th>Importe (€)</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="r : ${lista}">
+                    <td class="nombre-autor" th:text="${r.nombreTienda}"></td>
+                    <td th:text="${r.nombrePatrocinador}"></td>
+                    <td th:text="${#numbers.formatDecimal(r.importe, 1, 'POINT', 2, 'COMMA')}"></td>
+                    <td class="acciones">
+                        <a th:href="@{/tiendas-patrocinadores/editar/{a}/{b}(a=${r.idTienda},b=${r.idPatrocinador})}" class="boton boton-pequeno boton-editar">Editar</a>
+                        <a th:href="@{/tiendas-patrocinadores/borrar/{a}/{b}(a=${r.idTienda},b=${r.idPatrocinador})}" class="boton boton-pequeno boton-borrar">Borrar</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{instrumentos/fragmentos :: pie}"></footer>
+</body>
+</html>

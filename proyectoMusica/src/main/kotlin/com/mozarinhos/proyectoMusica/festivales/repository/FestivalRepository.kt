@@ -9,7 +9,7 @@ import org.springframework.jdbc.core.RowMapper
 import org.springframework.jdbc.core.simple.JdbcClient
 import org.springframework.stereotype.Repository
 
-// REPOSITORIO:  la única capa que habla con la BD. Cada función = una consulta SQL con JdbcClient y parámetros con nombre (:nombre)
+// REPOSITORIO: la única capa que habla con la BD. Cada función = una consulta SQL con JdbcClient y parámetros con nombre (:nombre)
 @Repository
 class FestivalRepository(private val jdbcClient: JdbcClient) {
 
@@ -20,8 +20,8 @@ class FestivalRepository(private val jdbcClient: JdbcClient) {
             nombre = rs.getString("nombre"),
             ciudad = rs.getString("ciudad"),
             asistentes = rs.getInt("asistentes"),
-            precioAbono = rs.getDouble("precio_abono"),
-            categoria = rs.getString("categoria"),
+            precioAbono = rs.getDouble("precioabono"),
+            categoria = rs.getString("categoria") ?: "",
             descripcion = rs.getString("descripcion") ?: "",
             foto = rs.getString("foto") ?: ""
         )
@@ -45,7 +45,7 @@ class FestivalRepository(private val jdbcClient: JdbcClient) {
     fun insert(festival: Festival): Int =
         jdbcClient.sql(
             """
-            INSERT INTO festivales (nombre, ciudad, asistentes, precio_abono, categoria, descripcion, foto)
+            INSERT INTO festivales (nombre, ciudad, asistentes, precioabono, categoria, descripcion, foto)
             VALUES (:nombre, :ciudad, :asistentes, :precioAbono, :categoria, :descripcion, :foto)
             """
         )
@@ -62,7 +62,7 @@ class FestivalRepository(private val jdbcClient: JdbcClient) {
     fun insertConId(festival: Festival): Int =
         jdbcClient.sql(
             """
-            INSERT INTO festivales (id, nombre, ciudad, asistentes, precio_abono, categoria, descripcion, foto)
+            INSERT INTO festivales (id, nombre, ciudad, asistentes, precioabono, categoria, descripcion, foto)
             VALUES (:id, :nombre, :ciudad, :asistentes, :precioAbono, :categoria, :descripcion, :foto)
             """
         )
@@ -81,7 +81,7 @@ class FestivalRepository(private val jdbcClient: JdbcClient) {
         jdbcClient.sql(
             """
             UPDATE festivales
-            SET nombre = :nombre, ciudad = :ciudad, asistentes = :asistentes, precio_abono = :precioAbono,
+            SET nombre = :nombre, ciudad = :ciudad, asistentes = :asistentes, precioabono = :precioAbono,
                 categoria = :categoria, descripcion = :descripcion, foto = :foto
             WHERE id = :id
             """
@@ -105,4 +105,20 @@ class FestivalRepository(private val jdbcClient: JdbcClient) {
     // Vacía la tabla entera (se usa al reimportar el CSV)
     fun deleteAll(): Int =
         jdbcClient.sql("DELETE FROM festivales").update()
+
+    // Tabla AUDITORIOS_FESTIVALES (relación de Lucas): se limpia aquí para que
+    // al borrar un festival no queden filas apuntando a un festival que ya no existe
+    fun deleteAuditoriosDeFestival(idFestival: Int): Int =
+        jdbcClient.sql("DELETE FROM auditorios_festivales WHERE id_festival = :idFestival")
+            .param("idFestival", idFestival)
+            .update()
+
+    fun deleteAllAuditoriosFestivales(): Int =
+        jdbcClient.sql("DELETE FROM auditorios_festivales").update()
+
+    fun contarAuditoriosDeFestival(idFestival: Int): Int =
+        jdbcClient.sql("SELECT COUNT(*) FROM auditorios_festivales WHERE id_festival = :idFestival")
+            .param("idFestival", idFestival)
+            .query(Int::class.javaObjectType)
+            .single()
 }

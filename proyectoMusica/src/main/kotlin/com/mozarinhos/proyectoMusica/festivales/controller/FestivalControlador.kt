@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.servlet.mvc.support.RedirectAttributes
 
-// CONTROLADOR: recibe las peticiones  del navegador (URLs), llama al servicio y elige qué plantilla HTML mostrar
+// CONTROLADOR: recibe las peticiones del navegador (URLs), llama al servicio y elige qué plantilla HTML mostrar
 @Controller
 class FestivalControlador(
     private val festivalService: FestivalService,
@@ -37,7 +37,7 @@ class FestivalControlador(
     fun importar(redirect: RedirectAttributes): String {
         try {
             val total = festivalService.importarCsv()
-            redirect.addFlashAttribute("mensaje", "Importados $total festivales desde el CSV. Se han vaciado sus patrocinios y actuaciones para no dejar datos huérfanos.")
+            redirect.addFlashAttribute("mensaje", "Importados $total festivales desde el CSV. Se han vaciado sus patrocinios, actuaciones y relaciones con auditorios para no dejar datos huérfanos.")
         } catch (e: Exception) {
             redirect.addFlashAttribute("error", "No se pudo importar el CSV: ${e.message}")
         }
@@ -111,12 +111,12 @@ class FestivalControlador(
     fun confirmarBorrado(@PathVariable("id") id: String, model: Model): String {
         val festival = id.toIntOrNull()?.let { festivalService.buscar(it) }
             ?: return mostrarError(model, "No existe ningún festival con ID $id.")
-        val (numPatrocinios, numActuaciones) = festivalService.contarRelaciones(festival.id)
+        val (numPatrocinios, numActuaciones, numAuditorios) = festivalService.contarRelaciones(festival.id)
         model.addAttribute("titulo", "Borrar festival")
         model.addAttribute("mensaje", "¿Seguro que quieres borrar el festival \"${festival.nombre}\"?")
         model.addAttribute(
             "detalle",
-            "También se borrarán sus $numPatrocinios patrocinio(s) y $numActuaciones actuación(es) para no dejar registros huérfanos."
+            "También se borrarán sus $numPatrocinios patrocinio(s), $numActuaciones actuación(es) y $numAuditorios relación(es) con auditorios para no dejar registros huérfanos."
         )
         model.addAttribute("accion", "/festivales/borrar/${festival.id}")
         model.addAttribute("volver", "/festivales")

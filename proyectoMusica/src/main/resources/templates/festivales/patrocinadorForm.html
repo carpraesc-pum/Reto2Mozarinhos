@@ -16,7 +16,6 @@
 
         <form th:action="@{/festivales/patrocinadores/guardar}" th:object="${patrocinador}" method="post" class="ficha">
             <input type="hidden" th:field="*{id}">
-            <p class="subtitulo" th:if="*{id != 0}" th:text="'ID ' + *{id} + ' (no modificable)'"></p>
 
             <div class="campo">
                 <label for="nombre">Nombre</label>

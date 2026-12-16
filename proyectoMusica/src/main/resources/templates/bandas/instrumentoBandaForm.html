@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!--
+  @author: Fabio Zamudio Grimaldo
+  Bandas, Escenarios, Bandas_Escenarios, Instrumentos_Banda
+  Alta (con <select> por nombre) o edición (solo atributos propios) de la intermedia instrumentos_banda
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{bandas/fragmentos :: head(${titulo})}"></head>
+<body class="tema-bandas">
+<header th:replace="~{bandas/fragmentos :: cabecera}"></header>
+
+<main class="contenido estrecho">
+    <div class="contenedor">
+        <div class="titulo-pagina"><h1 th:text="${titulo}">Relación</h1></div>
+        <div class="aviso aviso-error" th:if="${error}" th:text="${error}"></div>
+
+        <!-- Alta: se elige cada registro por su nombre -->
+        <form th:unless="${modoEdicion}" th:action="@{/bandas/instrumentos-banda/guardar}" th:object="${x}" method="post" class="ficha">
+            <div class="campo">
+                <label for="idBanda">Banda</label>
+                <select th:field="*{idBanda}" required>
+                    <option value="0">-- Elige --</option>
+                    <option th:each="o : ${opcionesIzq}" th:value="${o.id}" th:text="${o.nombre}"></option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="idInstrumento">Instrumento</label>
+                <select th:field="*{idInstrumento}" required>
+                    <option value="0">-- Elige --</option>
+                    <option th:each="o : ${opcionesDer}" th:value="${o.id}" th:text="${o.nombre}"></option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="musico">Músico</label>
+                <input type="text" th:field="*{musico}" required>
+            </div>
+            <div class="botonera">
+                <a th:href="@{/bandas/instrumentos-banda}" class="boton boton-secundario">Cancelar</a>
+                <button type="submit" class="boton boton-guardar">Guardar</button>
+            </div>
+        </form>
+
+        <!-- Edición: solo los atributos propios; los IDs van ocultos -->
+        <form th:if="${modoEdicion}" th:action="@{/bandas/instrumentos-banda/actualizar}" th:object="${x}" method="post" class="ficha">
+            <input type="hidden" th:field="*{idBanda}">
+            <input type="hidden" th:field="*{idInstrumento}">
+            <div class="datos">
+                <div class="dato"><span>Banda</span><strong th:text="${nombreIzq}"></strong></div>
+                <div class="dato"><span>Instrumento</span><strong th:text="${nombreDer}"></strong></div>
+            </div>
+            <div class="campo">
+                <label for="musico">Músico</label>
+                <input type="text" th:field="*{musico}" required>
+            </div>
+            <div class="botonera">
+                <a th:href="@{/bandas/instrumentos-banda}" class="boton boton-secundario">Cancelar</a>
+                <button type="submit" class="boton boton-guardar">Guardar</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{bandas/fragmentos :: pie}"></footer>
+</body>
+</html>

@@ -15,7 +15,7 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.Paths
 
-// SERVICIO:  lógica de la aplicación (validar, decidir crear o modificar, borrar sin huérfanos). Usa los repositorios
+// SERVICIO: lógica de la aplicación (validar, decidir crear o modificar, borrar sin huérfanos). Usa los repositorios
 @Service
 class PatrocinadorService(
     private val patrocinadorRepository: PatrocinadorRepository,
@@ -57,13 +57,15 @@ class PatrocinadorService(
     }
 
     // Cuántos patrocinios se borrarían junto al patrocinador (para avisar)
-    fun contarPatrocinios(id: Int): Int = festivalPatrocinadorRepository.findVistaByPatrocinador(id).size
+    fun contarPatrocinios(id: Int): Int =
+        festivalPatrocinadorRepository.findVistaByPatrocinador(id).size + patrocinadorRepository.contarTiendasDePatrocinador(id)
 
     // Borra; devuelve true si existía
     // Borra sus patrocinios y luego el patrocinador. @Transactional: todo o nada
     @Transactional
     fun borrar(id: Int): Boolean {
         festivalPatrocinadorRepository.deleteByPatrocinador(id)
+        patrocinadorRepository.deleteTiendasDePatrocinador(id)
         return patrocinadorRepository.deleteById(id) > 0
     }
 
@@ -95,6 +97,7 @@ class PatrocinadorService(
 
         // Si se reemplazan los patrocinadores, sus patrocinios quedarían huérfanos
         festivalPatrocinadorRepository.deleteAll()
+        patrocinadorRepository.deleteAllTiendasPatrocinadores()
         patrocinadorRepository.deleteAll()
         patrocinadores.forEach { patrocinadorRepository.insertConId(it) }
         return patrocinadores.size

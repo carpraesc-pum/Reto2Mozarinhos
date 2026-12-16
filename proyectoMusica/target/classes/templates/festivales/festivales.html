@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+  @author: Carlos Prada Escortell
+  Festivales, Patrocinadores, Festivales_Patrocinadores, Festivales_Bandas
+  Listado de festivales + botones Importar CSV / Nuevo / Ver / Editar / Borrar
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{festivales/fragmentos :: head('Festivales')}"></head>
+<body class="tema-festivales">
+<header th:replace="~{festivales/fragmentos :: cabecera}"></header>
+
+<main class="contenido">
+    <div class="contenedor">
+        <div class="titulo-pagina">
+            <div>
+                <h1>Festivales</h1>
+                <p class="subtitulo" th:text="${festivales.size()} + ' festivales registrados'"></p>
+            </div>
+            <div>
+                <a th:href="@{/festivales/panel}" class="boton boton-secundario">Volver al panel</a>
+                <form th:action="@{/festivales/importar}" method="post" style="display:inline"
+                      onsubmit="return confirm('Se reemplazarán los festivales por los del CSV y se vaciarán sus patrocinios y actuaciones. ¿Continuar?');">
+                    <button type="submit" class="boton">Importar CSV</button>
+                </form>
+                <a th:href="@{/festivales/nuevo}" class="boton boton-principal">Nuevo festival</a>
+            </div>
+        </div>
+
+        <th:block th:replace="~{festivales/fragmentos :: avisos}"></th:block>
+
+        <div class="aviso aviso-info" th:if="${festivales.isEmpty()}">
+            No hay festivales. Pulsa "Importar CSV" o crea uno nuevo.
+        </div>
+
+        <div class="tabla-envoltorio" th:unless="${festivales.isEmpty()}">
+            <table class="tabla">
+                <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Ciudad</th>
+                    <th>Categoría</th>
+                    <th>Asistentes</th>
+                    <th>Abono</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="f : ${festivales}">
+                    <td class="nombre-autor" th:text="${f.nombre}"></td>
+                    <td th:text="${f.ciudad}"></td>
+                    <td><span class="etiqueta" th:text="${f.categoria}"></span></td>
+                    <td th:text="${#numbers.formatInteger(f.asistentes, 1, 'POINT')}"></td>
+                    <td th:text="${#numbers.formatDecimal(f.precioAbono, 1, 'POINT', 2, 'COMMA')} + ' €'"></td>
+                    <td class="acciones">
+                        <a th:href="@{/festivales/{id}(id=${f.id})}" class="boton boton-pequeno boton-ver">Ver</a>
+                        <a th:href="@{/festivales/editar/{id}(id=${f.id})}" class="boton boton-pequeno boton-editar">Editar</a>
+                        <a th:href="@{/festivales/borrar/{id}(id=${f.id})}" class="boton boton-pequeno boton-borrar">Borrar</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{festivales/fragmentos :: pie}"></footer>
+</body>
+</html>

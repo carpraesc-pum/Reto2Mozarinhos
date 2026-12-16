@@ -17,7 +17,7 @@ import org.springframework.stereotype.Controller
 import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.GetMapping
 
-// Panel de  gestión de Carlos: acceso al CRUD de las 4 tablas + informe PDF
+// Panel de gestión de Carlos: acceso al CRUD de las 4 tablas + informe PDF
 @Controller
 class PanelFestivalesControlador(
     private val festivalService: FestivalService,

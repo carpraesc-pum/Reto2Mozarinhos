@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!--
+  @author: Fabio Zamudio Grimaldo
+  Bandas, Escenarios, Bandas_Escenarios, Instrumentos_Banda
+  Página de error cuando un ID no existe o no es válido
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{bandas/fragmentos :: head('Error')}"></head>
+<body class="tema-bandas">
+<header th:replace="~{bandas/fragmentos :: cabecera}"></header>
+
+<main class="contenido estrecho">
+    <div class="contenedor">
+        <div class="ficha error-caja">
+            <div class="codigo">!</div>
+            <h1>No encontrado</h1>
+            <p th:text="${mensajeError}"></p>
+            <div class="botonera" style="justify-content: center">
+                <a th:href="@{/bandas/panel}" class="boton boton-secundario">Volver al panel</a>
+                <a th:href="@{/}" class="boton">Volver al inicio</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{bandas/fragmentos :: pie}"></footer>
+</body>
+</html>

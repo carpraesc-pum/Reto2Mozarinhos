@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+  @author: Lucia Troncho Ortí
+  Instrumentos, Tiendas, Tiendas_Instrumentos, Tiendas_Patrocinadores
+  Panel de gestión: acceso a las 4 tablas y botón del informe PDF
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{instrumentos/fragmentos :: head('Panel de gestión')}"></head>
+<body class="tema-instrumentos">
+<header th:replace="~{instrumentos/fragmentos :: cabecera}"></header>
+
+<main class="contenido">
+    <div class="contenedor">
+        <div class="titulo-pagina">
+            <div>
+                <h1>Panel de gestión</h1>
+                <p class="subtitulo">Lucia Troncho Ortí · Instrumentos, Tiendas, Tiendas_Instrumentos, Tiendas_Patrocinadores</p>
+            </div>
+            <div>
+                <a th:href="@{/}" class="boton boton-secundario">Volver al inicio</a>
+                <a th:href="@{/instrumentos/informe}" target="_blank" class="boton boton-principal">Generar informe PDF</a>
+            </div>
+        </div>
+
+        <div class="tarjetas">
+            <a th:href="@{/instrumentos}" class="tarjeta-entidad">
+                Instrumentos
+                <span class="autor" th:text="${totalInstrumento} + ' registros · tabla principal'"></span>
+            </a>
+            <a th:href="@{/tiendas}" class="tarjeta-entidad">
+                Tiendas
+                <span class="autor" th:text="${totalTienda} + ' registros · tabla secundaria'"></span>
+            </a>
+            <a th:href="@{/ventas}" class="tarjeta-entidad">
+                Instrumentos en tiendas
+                <span class="autor" th:text="${totalTiendaInstrumento} + ' registros · tiendas ↔ instrumentos'"></span>
+            </a>
+            <a th:href="@{/tiendas-patrocinadores}" class="tarjeta-entidad">
+                Patrocinios de tiendas
+                <span class="autor" th:text="${totalTiendaPatrocinador} + ' registros · tiendas ↔ patrocinadores (Carlos)'"></span>
+            </a>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{instrumentos/fragmentos :: pie}"></footer>
+</body>
+</html>

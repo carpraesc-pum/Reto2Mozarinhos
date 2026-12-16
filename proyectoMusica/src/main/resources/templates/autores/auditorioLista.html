@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+  @author: Lucas Palermo Andreu
+  Autores_Clasicos, Auditorios, Auditorios_Autores_Clasicos, Auditorios_Festivales
+  Listado de auditorios + botones Importar CSV / Nuevo / Ver / Editar / Borrar
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{autores/fragmentos :: head('Auditorios')}"></head>
+<body class="tema-autores">
+<header th:replace="~{autores/fragmentos :: cabecera}"></header>
+
+<main class="contenido">
+    <div class="contenedor">
+        <div class="titulo-pagina">
+            <div>
+                <h1>Auditorios</h1>
+                <p class="subtitulo" th:text="${lista.size()} + ' registros'"></p>
+            </div>
+            <div>
+                <a th:href="@{/autores/panel}" class="boton boton-secundario">Volver al panel</a>
+                <form th:action="@{/autores/auditorios/importar}" method="post" style="display:inline"
+                      onsubmit="return confirm('Se reemplazarán los datos por los del CSV y se vaciarán sus relaciones. ¿Continuar?');">
+                    <button type="submit" class="boton">Importar CSV</button>
+                </form>
+                <a th:href="@{/autores/auditorios/nuevo}" class="boton boton-principal">Nuevo</a>
+            </div>
+        </div>
+
+        <th:block th:replace="~{autores/fragmentos :: avisos}"></th:block>
+
+        <div class="aviso aviso-info" th:if="${lista.isEmpty()}">No hay registros. Pulsa "Importar CSV" o crea uno nuevo.</div>
+
+        <div class="tabla-envoltorio" th:unless="${lista.isEmpty()}">
+            <table class="tabla">
+                <thead><tr><th>Nombre</th><th>Ciudad</th><th>Hora de concierto</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="r : ${lista}">
+                    <td class="nombre-autor" th:text="${r.nombre}"></td>
+                    <td th:text="${r.ciudad}"></td>
+                    <td th:text="${r.horaConcierto}"></td>
+                    <td class="acciones">
+                        <a th:href="@{/autores/auditorios/{id}(id=${r.id})}" class="boton boton-pequeno boton-ver">Ver</a>
+                        <a th:href="@{/autores/auditorios/editar/{id}(id=${r.id})}" class="boton boton-pequeno boton-editar">Editar</a>
+                        <a th:href="@{/autores/auditorios/borrar/{id}(id=${r.id})}" class="boton boton-pequeno boton-borrar">Borrar</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{autores/fragmentos :: pie}"></footer>
+</body>
+</html>

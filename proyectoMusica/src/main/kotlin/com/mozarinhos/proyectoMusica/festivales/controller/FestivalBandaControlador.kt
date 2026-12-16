@@ -16,14 +16,14 @@ import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.servlet.mvc.support.RedirectAttributes
 
-// CRUD de la intermedia nueva FESTIVALES_BANDAS (relación con la tabla BANDAS de Fabio)
+// CRUD de la intermedia nueva festival_banda (relación con la tabla BANDAS de Fabio)
 @Controller
 class FestivalBandaControlador(
     private val festivalBandaService: FestivalBandaService,
     private val festivalService: FestivalService
 ) {
 
-    // Listado de actuaciones (JOIN con nombres de festival y banda )
+    // Listado de actuaciones (JOIN con nombres de festival y banda)
     @GetMapping("/festivales/actuaciones")
     fun listar(model: Model): String {
         model.addAttribute("actuaciones", festivalBandaService.listar())

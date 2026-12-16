@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+  @author: Lucia Troncho Ortí
+  Instrumentos, Tiendas, Tiendas_Instrumentos, Tiendas_Patrocinadores
+  Listado de instrumentos + botones Importar CSV / Nuevo / Ver / Editar / Borrar
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{instrumentos/fragmentos :: head('Instrumentos')}"></head>
+<body class="tema-instrumentos">
+<header th:replace="~{instrumentos/fragmentos :: cabecera}"></header>
+
+<main class="contenido">
+    <div class="contenedor">
+        <div class="titulo-pagina">
+            <div>
+                <h1>Instrumentos</h1>
+                <p class="subtitulo" th:text="${lista.size()} + ' registros'"></p>
+            </div>
+            <div>
+                <a th:href="@{/instrumentos/panel}" class="boton boton-secundario">Volver al panel</a>
+                <form th:action="@{/instrumentos/importar}" method="post" style="display:inline"
+                      onsubmit="return confirm('Se reemplazarán los datos por los del CSV y se vaciarán sus relaciones. ¿Continuar?');">
+                    <button type="submit" class="boton">Importar CSV</button>
+                </form>
+                <a th:href="@{/instrumentos/nuevo}" class="boton boton-principal">Nuevo</a>
+            </div>
+        </div>
+
+        <th:block th:replace="~{instrumentos/fragmentos :: avisos}"></th:block>
+
+        <div class="aviso aviso-info" th:if="${lista.isEmpty()}">No hay registros. Pulsa "Importar CSV" o crea uno nuevo.</div>
+
+        <div class="tabla-envoltorio" th:unless="${lista.isEmpty()}">
+            <table class="tabla">
+                <thead><tr><th>Nombre</th><th>Familia</th><th>Año de origen</th><th>Peso (kg)</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="r : ${lista}">
+                    <td class="nombre-autor" th:text="${r.nombre}"></td>
+                    <td th:text="${r.familia}"></td>
+                    <td th:text="${r.anio}"></td>
+                    <td th:text="${#numbers.formatDecimal(r.peso, 1, 'POINT', 2, 'COMMA')}"></td>
+                    <td class="acciones">
+                        <a th:href="@{/instrumentos/{id}(id=${r.id})}" class="boton boton-pequeno boton-ver">Ver</a>
+                        <a th:href="@{/instrumentos/editar/{id}(id=${r.id})}" class="boton boton-pequeno boton-editar">Editar</a>
+                        <a th:href="@{/instrumentos/borrar/{id}(id=${r.id})}" class="boton boton-pequeno boton-borrar">Borrar</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{instrumentos/fragmentos :: pie}"></footer>
+</body>
+</html>

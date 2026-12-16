@@ -35,11 +35,10 @@
         <div class="tabla-envoltorio" th:unless="${patrocinadores.isEmpty()}">
             <table class="tabla">
                 <thead>
-                <tr><th>ID</th><th>Nombre</th><th>Sector</th><th>País</th><th>Aportación anual</th><th></th></tr>
+                <tr><th>Nombre</th><th>Sector</th><th>País</th><th>Aportación anual</th><th></th></tr>
                 </thead>
                 <tbody>
                 <tr th:each="p : ${patrocinadores}">
-                    <td th:text="${p.id}"></td>
                     <td class="nombre-autor" th:text="${p.nombre}"></td>
                     <td><span class="etiqueta" th:text="${p.sector}"></span></td>
                     <td th:text="${p.pais}"></td>

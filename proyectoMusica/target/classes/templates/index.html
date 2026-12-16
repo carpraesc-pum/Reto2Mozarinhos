@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!--
+  @author: Carlos Prada Escortell, Lucas Palermo Andreu, Fabio Zamudio Grimaldo, Lucia Troncho Ortí
+  Página de inicio común: título, imagen corporativa y una tarjeta por alumno con acceso a su panel.
+  Spring Boot la muestra automáticamente en "/" por llamarse index.html (no necesita controlador).
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mozarinhos · Proyecto Música</title>
+    <link rel="stylesheet" th:href="@{/musica.css}">
+</head>
+<body>
+
+<header class="cabecera">
+    <div class="contenedor">
+        <a th:href="@{/}" class="logo">Mozarinhos</a>
+    </div>
+</header>
+
+<main class="contenido">
+    <div class="contenedor">
+        <section class="portada">
+            <img th:src="@{/img/logo_mozarinhos.png}" alt="Logotipo Mozarinhos" style="max-width: 360px">
+            <h1>Proyecto Música</h1>
+            <p>Elige el panel de gestión de cada alumno.</p>
+        </section>
+
+        <nav class="tarjetas">
+            <a th:href="@{/festivales/panel}" class="tarjeta-entidad seccion-festivales">
+                Festivales
+                <span class="autor">Carlos Prada Escortell</span>
+                <span class="autor">Festivales · Patrocinadores · Festival_Patrocinador · Festival_Banda</span>
+            </a>
+            <a th:href="@{/bandas/panel}" class="tarjeta-entidad seccion-bandas">
+                Bandas
+                <span class="autor">Fabio Zamudio Grimaldo</span>
+                <span class="autor">Bandas · Escenarios · Bandas_Escenarios · Instrumentos_Banda</span>
+            </a>
+            <a th:href="@{/autores/panel}" class="tarjeta-entidad seccion-autores">
+                Autores clásicos
+                <span class="autor">Lucas Palermo Andreu</span>
+                <span class="autor">Autores_Clasicos · Auditorios · Auditorios_Autores_Clasicos · Auditorios_Festivales</span>
+            </a>
+            <a th:href="@{/instrumentos/panel}" class="tarjeta-entidad seccion-instrumentos">
+                Instrumentos
+                <span class="autor">Lucia Troncho Ortí</span>
+                <span class="autor">Instrumentos · Tiendas · Tiendas_Instrumentos · Tiendas_Patrocinadores</span>
+            </a>
+        </nav>
+    </div>
+</main>
+
+<footer class="pie">Mozarinhos · Proyecto Música</footer>
+</body>
+</html>

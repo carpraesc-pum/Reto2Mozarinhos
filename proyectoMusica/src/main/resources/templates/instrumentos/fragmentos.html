@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!--
+  @author: Lucia Troncho Ortí
+  Instrumentos, Tiendas, Tiendas_Instrumentos, Tiendas_Patrocinadores
+  Trozos reutilizables (th:fragment): <head>, cabecera con menú, avisos y pie
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' · Instrumentos'">Instrumentos</title>
+    <link rel="stylesheet" th:href="@{/musica.css}">
+</head>
+<body>
+
+<header class="cabecera" th:fragment="cabecera">
+    <div class="contenedor">
+        <a th:href="@{/}" class="logo">Mozarinhos</a>
+        <nav>
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/instrumentos/panel}">Panel</a>
+            <a th:href="@{/instrumentos}">Instrumentos</a>
+            <a th:href="@{/tiendas}">Tiendas</a>
+            <a th:href="@{/ventas}">Instrumentos en tiendas</a>
+            <a th:href="@{/tiendas-patrocinadores}">Patrocinios de tiendas</a>
+        </nav>
+    </div>
+</header>
+
+<th:block th:fragment="avisos">
+    <div class="aviso aviso-exito" th:if="${mensaje}" th:text="${mensaje}"></div>
+    <div class="aviso aviso-error" th:if="${error}" th:text="${error}"></div>
+</th:block>
+
+<footer class="pie" th:fragment="pie">Instrumentos · Lucia Troncho Ortí</footer>
+
+</body>
+</html>

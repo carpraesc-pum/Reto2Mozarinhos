@@ -21,14 +21,13 @@ import com.mozarinhos.proyectoMusica.festivales.repository.FestivalRepository
 import org.springframework.core.io.ClassPathResource
 import org.springframework.stereotype.Service
 import java.awt.Color
-import java.awt.Font
 import java.io.ByteArrayOutputStream
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 // Genera el informe PDF (OpenPDF) cruzando las 4 tablas del panel:
-// FESTIVALES +  PATROCINADORES (vía FESTIVALES_PATROCINADORES) + FESTIVALES_BANDAS.
+// festivales + Patrocinador (vía Festival_Patrocinador) + festival_banda.
 @Service
 class InformeFestivalesService(
     private val festivalRepository: FestivalRepository,
@@ -91,7 +90,7 @@ class InformeFestivalesService(
             )
         )
         cabecera.addCell(celdaTitulo)
-        cabecera.spacingAfter = 16f
+        cabecera.setSpacingAfter(16f)
         documento.add(cabecera)
 
         // ---------- Tabla principal: información cruzada ----------
@@ -99,7 +98,7 @@ class InformeFestivalesService(
 
         val tabla = PdfPTable(floatArrayOf(3.2f, 1.8f, 1.4f, 2.6f, 2.0f, 1.6f))
         tabla.widthPercentage = 100f
-        tabla.spacingBefore = 8f
+        tabla.setSpacingBefore(8f)
         tabla.headerRows = 1
         listOf("Festival", "Ciudad", "Tipo", "Patrocinador / Banda", "Sector / Fecha", "Importe").forEach {
             tabla.addCell(celdaCabecera(it))
@@ -128,7 +127,7 @@ class InformeFestivalesService(
 
         val resumen = PdfPTable(floatArrayOf(3.2f, 1.6f, 1.6f, 2f, 2f))
         resumen.widthPercentage = 100f
-        resumen.spacingBefore = 8f
+        resumen.setSpacingBefore(8f)
         resumen.headerRows = 1
         listOf("Festival", "Nº patrocinadores", "Nº bandas", "Total patrocinios", "Total cachés").forEach {
             resumen.addCell(celdaCabecera(it))

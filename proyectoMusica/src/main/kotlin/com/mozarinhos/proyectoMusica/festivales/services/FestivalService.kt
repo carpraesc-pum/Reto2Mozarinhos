@@ -15,7 +15,7 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.Paths
 
-// SERVICIO:  lógica de la aplicación (validar, decidir crear o modificar, borrar sin huérfanos). Usa los repositorios
+// SERVICIO: lógica de la aplicación (validar, decidir crear o modificar, borrar sin huérfanos). Usa los repositorios
 @Service
 class FestivalService(
     private val festivalRepository: FestivalRepository,
@@ -59,10 +59,11 @@ class FestivalService(
     }
 
     // Cuántas relaciones se borrarían junto al festival (para avisar en la confirmación)
-    fun contarRelaciones(id: Int): Pair<Int, Int> =
-        Pair(
+    fun contarRelaciones(id: Int): Triple<Int, Int, Int> =
+        Triple(
             festivalPatrocinadorRepository.findVistaByFestival(id).size,
-            festivalBandaRepository.findVistaByFestival(id).size
+            festivalBandaRepository.findVistaByFestival(id).size,
+            festivalRepository.contarAuditoriosDeFestival(id)
         )
 
     // Borra primero las filas de las intermedias para no dejar huérfanos.
@@ -71,6 +72,7 @@ class FestivalService(
     fun borrar(id: Int): Boolean {
         festivalPatrocinadorRepository.deleteByFestival(id)
         festivalBandaRepository.deleteByFestival(id)
+        festivalRepository.deleteAuditoriosDeFestival(id)
         return festivalRepository.deleteById(id) > 0
     }
 
@@ -107,6 +109,7 @@ class FestivalService(
 
         festivalPatrocinadorRepository.deleteAll()
         festivalBandaRepository.deleteAll()
+        festivalRepository.deleteAllAuditoriosFestivales()
         festivalRepository.deleteAll()
         festivales.forEach { festivalRepository.insertConId(it) }
         return festivales.size

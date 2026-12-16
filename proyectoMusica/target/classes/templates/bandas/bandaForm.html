@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+  @author: Fabio Zamudio Grimaldo
+  Bandas, Escenarios, Bandas_Escenarios, Instrumentos_Banda
+  Formulario de alta y edición (th:object + th:field). El ID va oculto
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{bandas/fragmentos :: head(${titulo})}"></head>
+<body class="tema-bandas">
+<header th:replace="~{bandas/fragmentos :: cabecera}"></header>
+
+<main class="contenido estrecho">
+    <div class="contenedor">
+        <div class="titulo-pagina"><h1 th:text="${titulo}">Banda</h1></div>
+        <div class="aviso aviso-error" th:if="${error}" th:text="${error}"></div>
+
+        <form th:action="@{/bandas/guardar}" th:object="${x}" method="post" class="ficha">
+            <!-- El ID va oculto: en una modificación no se puede cambiar -->
+            <input type="hidden" th:field="*{id}">
+
+            <div class="campo">
+                <label for="nombre">Nombre</label>
+                <input type="text" th:field="*{nombre}" required>
+            </div>
+            <div class="campo">
+                <label for="genero">Género</label>
+                <input type="text" th:field="*{genero}" required>
+            </div>
+            <div class="campo">
+                <label for="anoFundacion">Año de fundación</label>
+                <input type="number" th:field="*{anoFundacion}" min="0" required>
+            </div>
+            <div class="campo">
+                <label for="ventasMillones">Ventas (millones)</label>
+                <input type="number" th:field="*{ventasMillones}" min="0" step="0.01" required>
+            </div>
+            <div class="campo">
+                <label for="foto">Foto</label>
+                <input type="text" th:field="*{foto}">
+                <small>Nombre del archivo dentro de static/img/bandas/</small>
+            </div>
+
+            <div class="botonera">
+                <a th:href="@{/bandas}" class="boton boton-secundario">Cancelar</a>
+                <button type="submit" class="boton boton-guardar">Guardar</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{bandas/fragmentos :: pie}"></footer>
+</body>
+</html>

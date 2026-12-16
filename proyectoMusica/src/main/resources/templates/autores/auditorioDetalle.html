@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+  @author: Lucas Palermo Andreu
+  Autores_Clasicos, Auditorios, Auditorios_Autores_Clasicos, Auditorios_Festivales
+  Detalle de un registro de auditorios con su foto y sus relaciones
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{autores/fragmentos :: head(${x.nombre})}"></head>
+<body class="tema-autores">
+<header th:replace="~{autores/fragmentos :: cabecera}"></header>
+
+<main class="contenido estrecho">
+    <div class="contenedor">
+        <article class="detalle">
+            <img th:if="${!#strings.isEmpty(x.foto)}"
+                 th:src="@{/img/autores/{f}(f=${x.foto})}"
+                 th:alt="${x.nombre}" class="detalle-foto"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="sin-foto" th:style="${#strings.isEmpty(x.foto)} ? '' : 'display: none;'">Sin imagen</div>
+
+            <div class="detalle-cuerpo">
+                <span class="etiqueta">Auditorio</span>
+                <h1 th:text="${x.nombre}"></h1>
+
+                <div class="datos">
+                    <div class="dato"><span>Ciudad</span><strong th:text="${x.ciudad}"></strong></div>
+                    <div class="dato"><span>Hora de concierto</span><strong th:text="${x.horaConcierto}"></strong></div>
+                </div>
+
+                <h3 style="margin-top: 22px">Conciertos</h3>
+                <p class="subtitulo" th:if="${relAutorAuditorio.isEmpty()}">Sin registros relacionados.</p>
+                <div class="tabla-envoltorio" th:unless="${relAutorAuditorio.isEmpty()}">
+                    <table class="tabla" style="min-width: 0">
+                        <thead><tr><th>Autor</th><th>Obra interpretada</th></tr></thead>
+                        <tbody>
+                        <tr th:each="v : ${relAutorAuditorio}"><td th:text="${v.nombreAutor}"></td><td th:text="${v.obraInterpretada}"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 style="margin-top: 22px">Auditorios en festivales</h3>
+                <p class="subtitulo" th:if="${relAuditorioFestival.isEmpty()}">Sin registros relacionados.</p>
+                <div class="tabla-envoltorio" th:unless="${relAuditorioFestival.isEmpty()}">
+                    <table class="tabla" style="min-width: 0">
+                        <thead><tr><th>Festival</th><th>Nº de conciertos</th></tr></thead>
+                        <tbody>
+                        <tr th:each="v : ${relAuditorioFestival}"><td th:text="${v.nombreFestival}"></td><td th:text="${v.conciertos}"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="botonera">
+                    <a th:href="@{/autores/auditorios}" class="boton boton-secundario">Volver al listado</a>
+                    <a th:href="@{/autores/auditorios/editar/{id}(id=${x.id})}" class="boton boton-editar">Editar</a>
+                </div>
+            </div>
+        </article>
+    </div>
+</main>
+
+<footer th:replace="~{autores/fragmentos :: pie}"></footer>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+  @author: Carlos Prada Escortell
+  Festivales, Patrocinadores, Festivales_Patrocinadores, Festivales_Bandas
+  Formulario de alta y edición de festival (th:object + th:field). El ID va oculto
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{festivales/fragmentos :: head(${titulo})}"></head>
+<body class="tema-festivales">
+<header th:replace="~{festivales/fragmentos :: cabecera}"></header>
+
+<main class="contenido estrecho">
+    <div class="contenedor">
+        <div class="titulo-pagina"><h1 th:text="${titulo}">Festival</h1></div>
+        <div class="aviso aviso-error" th:if="${error}" th:text="${error}"></div>
+
+        <form th:action="@{/festivales/guardar}" th:object="${festival}" method="post" class="ficha">
+            <!-- El ID va oculto: en una modificación no se puede cambiar -->
+            <input type="hidden" th:field="*{id}">
+
+            <div class="campo">
+                <label for="nombre">Nombre</label>
+                <input type="text" th:field="*{nombre}" required>
+            </div>
+            <div class="fila-dos">
+                <div class="campo">
+                    <label for="ciudad">Ciudad</label>
+                    <input type="text" th:field="*{ciudad}" required>
+                </div>
+                <div class="campo">
+                    <label for="categoria">Categoría</label>
+                    <select th:field="*{categoria}" required>
+                        <option value="">-- Elige categoría --</option>
+                        <option th:each="c : ${categorias}" th:value="${c}" th:text="${c}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="fila-dos">
+                <div class="campo">
+                    <label for="asistentes">Asistentes</label>
+                    <input type="number" th:field="*{asistentes}" min="0" required>
+                </div>
+                <div class="campo">
+                    <label for="precioAbono">Precio abono (€)</label>
+                    <input type="number" th:field="*{precioAbono}" min="0" step="0.01" required>
+                </div>
+            </div>
+            <div class="campo">
+                <label for="descripcion">Descripción</label>
+                <textarea th:field="*{descripcion}" required></textarea>
+            </div>
+            <div class="campo">
+                <label for="foto">Foto</label>
+                <input type="text" th:field="*{foto}">
+                <small>Nombre del archivo dentro de static/img/festivales/ (por ejemplo: arenalSound.png)</small>
+            </div>
+
+            <div class="botonera">
+                <a th:href="@{/festivales}" class="boton boton-secundario">Cancelar</a>
+                <button type="submit" class="boton boton-guardar">Guardar</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{festivales/fragmentos :: pie}"></footer>
+</body>
+</html>

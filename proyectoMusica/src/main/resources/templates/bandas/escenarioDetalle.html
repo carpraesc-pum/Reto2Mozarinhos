@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!--
+  @author: Fabio Zamudio Grimaldo
+  Bandas, Escenarios, Bandas_Escenarios, Instrumentos_Banda
+  Detalle de un registro de escenarios con su foto y sus relaciones
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{bandas/fragmentos :: head(${x.nombre})}"></head>
+<body class="tema-bandas">
+<header th:replace="~{bandas/fragmentos :: cabecera}"></header>
+
+<main class="contenido estrecho">
+    <div class="contenedor">
+        <article class="detalle">
+            <img th:if="${!#strings.isEmpty(x.foto)}"
+                 th:src="@{/img/bandas/{f}(f=${x.foto})}"
+                 th:alt="${x.nombre}" class="detalle-foto"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="sin-foto" th:style="${#strings.isEmpty(x.foto)} ? '' : 'display: none;'">Sin imagen</div>
+
+            <div class="detalle-cuerpo">
+                <span class="etiqueta">Escenario</span>
+                <h1 th:text="${x.nombre}"></h1>
+
+                <div class="datos">
+                    <div class="dato"><span>Aforo disponible</span><strong th:text="${x.aforoDisponible}"></strong></div>
+                    <div class="dato"><span>Precio alquiler (€/día)</span><strong th:text="${#numbers.formatDecimal(x.precioAlquiler, 1, 'POINT', 2, 'COMMA')}"></strong></div>
+                </div>
+
+                <h3 style="margin-top: 22px">Bandas en escenarios</h3>
+                <p class="subtitulo" th:if="${relBandaEscenario.isEmpty()}">Sin registros relacionados.</p>
+                <div class="tabla-envoltorio" th:unless="${relBandaEscenario.isEmpty()}">
+                    <table class="tabla" style="min-width: 0">
+                        <thead><tr><th>Banda</th><th>Entradas vendidas</th></tr></thead>
+                        <tbody>
+                        <tr th:each="v : ${relBandaEscenario}"><td th:text="${v.nombreBanda}"></td><td th:text="${v.entradas}"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="botonera">
+                    <a th:href="@{/bandas/escenarios}" class="boton boton-secundario">Volver al listado</a>
+                    <a th:href="@{/bandas/escenarios/editar/{id}(id=${x.id})}" class="boton boton-editar">Editar</a>
+                </div>
+            </div>
+        </article>
+    </div>
+</main>
+
+<footer th:replace="~{bandas/fragmentos :: pie}"></footer>
+</body>
+</html>

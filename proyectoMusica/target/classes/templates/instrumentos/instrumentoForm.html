@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+  @author: Lucia Troncho Ortí
+  Instrumentos, Tiendas, Tiendas_Instrumentos, Tiendas_Patrocinadores
+  Formulario de alta y edición (th:object + th:field). El ID va oculto
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{instrumentos/fragmentos :: head(${titulo})}"></head>
+<body class="tema-instrumentos">
+<header th:replace="~{instrumentos/fragmentos :: cabecera}"></header>
+
+<main class="contenido estrecho">
+    <div class="contenedor">
+        <div class="titulo-pagina"><h1 th:text="${titulo}">Instrumento</h1></div>
+        <div class="aviso aviso-error" th:if="${error}" th:text="${error}"></div>
+
+        <form th:action="@{/instrumentos/guardar}" th:object="${x}" method="post" class="ficha">
+            <!-- El ID va oculto: en una modificación no se puede cambiar -->
+            <input type="hidden" th:field="*{id}">
+
+            <div class="campo">
+                <label for="nombre">Nombre</label>
+                <input type="text" th:field="*{nombre}" required>
+            </div>
+            <div class="campo">
+                <label for="familia">Familia</label>
+                <select th:field="*{familia}" required>
+                    <option value="">-- Elige --</option>
+                    <option th:each="o : ${familias}" th:value="${o}" th:text="${o}"></option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="anio">Año de origen</label>
+                <input type="number" th:field="*{anio}" min="0" required>
+            </div>
+            <div class="campo">
+                <label for="peso">Peso (kg)</label>
+                <input type="number" th:field="*{peso}" min="0" step="0.01" required>
+            </div>
+            <div class="campo">
+                <label for="foto">Foto</label>
+                <input type="text" th:field="*{foto}">
+                <small>Nombre del archivo dentro de static/img/instrumentos/</small>
+            </div>
+
+            <div class="botonera">
+                <a th:href="@{/instrumentos}" class="boton boton-secundario">Cancelar</a>
+                <button type="submit" class="boton boton-guardar">Guardar</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{instrumentos/fragmentos :: pie}"></footer>
+</body>
+</html>

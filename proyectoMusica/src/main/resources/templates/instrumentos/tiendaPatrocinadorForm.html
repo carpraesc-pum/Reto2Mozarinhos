@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!--
+  @author: Lucia Troncho Ortí
+  Instrumentos, Tiendas, Tiendas_Instrumentos, Tiendas_Patrocinadores
+  Alta (con <select> por nombre) o edición (solo atributos propios) de la intermedia tiendas_patrocinadores
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{instrumentos/fragmentos :: head(${titulo})}"></head>
+<body class="tema-instrumentos">
+<header th:replace="~{instrumentos/fragmentos :: cabecera}"></header>
+
+<main class="contenido estrecho">
+    <div class="contenedor">
+        <div class="titulo-pagina"><h1 th:text="${titulo}">Relación</h1></div>
+        <div class="aviso aviso-error" th:if="${error}" th:text="${error}"></div>
+
+        <!-- Alta: se elige cada registro por su nombre -->
+        <form th:unless="${modoEdicion}" th:action="@{/tiendas-patrocinadores/guardar}" th:object="${x}" method="post" class="ficha">
+            <div class="campo">
+                <label for="idTienda">Tienda</label>
+                <select th:field="*{idTienda}" required>
+                    <option value="0">-- Elige --</option>
+                    <option th:each="o : ${opcionesIzq}" th:value="${o.id}" th:text="${o.nombre}"></option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="idPatrocinador">Patrocinador</label>
+                <select th:field="*{idPatrocinador}" required>
+                    <option value="0">-- Elige --</option>
+                    <option th:each="o : ${opcionesDer}" th:value="${o.id}" th:text="${o.nombre}"></option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="importe">Importe (€)</label>
+                <input type="number" th:field="*{importe}" min="0" step="0.01" required>
+            </div>
+            <div class="botonera">
+                <a th:href="@{/tiendas-patrocinadores}" class="boton boton-secundario">Cancelar</a>
+                <button type="submit" class="boton boton-guardar">Guardar</button>
+            </div>
+        </form>
+
+        <!-- Edición: solo los atributos propios; los IDs van ocultos -->
+        <form th:if="${modoEdicion}" th:action="@{/tiendas-patrocinadores/actualizar}" th:object="${x}" method="post" class="ficha">
+            <input type="hidden" th:field="*{idTienda}">
+            <input type="hidden" th:field="*{idPatrocinador}">
+            <div class="datos">
+                <div class="dato"><span>Tienda</span><strong th:text="${nombreIzq}"></strong></div>
+                <div class="dato"><span>Patrocinador</span><strong th:text="${nombreDer}"></strong></div>
+            </div>
+            <div class="campo">
+                <label for="importe">Importe (€)</label>
+                <input type="number" th:field="*{importe}" min="0" step="0.01" required>
+            </div>
+            <div class="botonera">
+                <a th:href="@{/tiendas-patrocinadores}" class="boton boton-secundario">Cancelar</a>
+                <button type="submit" class="boton boton-guardar">Guardar</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{instrumentos/fragmentos :: pie}"></footer>
+</body>
+</html>

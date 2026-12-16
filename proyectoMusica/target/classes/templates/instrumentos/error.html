@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!--
+  @author: Lucia Troncho Ortí
+  Instrumentos, Tiendas, Tiendas_Instrumentos, Tiendas_Patrocinadores
+  Página de error cuando un ID no existe o no es válido
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{instrumentos/fragmentos :: head('Error')}"></head>
+<body class="tema-instrumentos">
+<header th:replace="~{instrumentos/fragmentos :: cabecera}"></header>
+
+<main class="contenido estrecho">
+    <div class="contenedor">
+        <div class="ficha error-caja">
+            <div class="codigo">!</div>
+            <h1>No encontrado</h1>
+            <p th:text="${mensajeError}"></p>
+            <div class="botonera" style="justify-content: center">
+                <a th:href="@{/instrumentos/panel}" class="boton boton-secundario">Volver al panel</a>
+                <a th:href="@{/}" class="boton">Volver al inicio</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{instrumentos/fragmentos :: pie}"></footer>
+</body>
+</html>

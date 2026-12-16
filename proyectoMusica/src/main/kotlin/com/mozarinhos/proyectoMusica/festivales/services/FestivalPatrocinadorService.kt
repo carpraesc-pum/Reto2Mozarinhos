@@ -11,7 +11,7 @@ import com.mozarinhos.proyectoMusica.festivales.repository.FestivalRepository
 import com.mozarinhos.proyectoMusica.festivales.repository.PatrocinadorRepository
 import org.springframework.stereotype.Service
 
-// SERVICIO:  lógica de la aplicación (validar, decidir crear o modificar, borrar sin huérfanos). Usa los repositorios
+// SERVICIO: lógica de la aplicación (validar, decidir crear o modificar, borrar sin huérfanos). Usa los repositorios
 @Service
 class FestivalPatrocinadorService(
     private val festivalPatrocinadorRepository: FestivalPatrocinadorRepository,

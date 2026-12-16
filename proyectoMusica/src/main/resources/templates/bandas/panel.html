@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+  @author: Fabio Zamudio Grimaldo
+  Bandas, Escenarios, Bandas_Escenarios, Instrumentos_Banda
+  Panel de gestión: acceso a las 4 tablas y botón del informe PDF
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{bandas/fragmentos :: head('Panel de gestión')}"></head>
+<body class="tema-bandas">
+<header th:replace="~{bandas/fragmentos :: cabecera}"></header>
+
+<main class="contenido">
+    <div class="contenedor">
+        <div class="titulo-pagina">
+            <div>
+                <h1>Panel de gestión</h1>
+                <p class="subtitulo">Fabio Zamudio Grimaldo · Bandas, Escenarios, Bandas_Escenarios, Instrumentos_Banda</p>
+            </div>
+            <div>
+                <a th:href="@{/}" class="boton boton-secundario">Volver al inicio</a>
+                <a th:href="@{/bandas/informe}" target="_blank" class="boton boton-principal">Generar informe PDF</a>
+            </div>
+        </div>
+
+        <div class="tarjetas">
+            <a th:href="@{/bandas}" class="tarjeta-entidad">
+                Bandas
+                <span class="autor" th:text="${totalBanda} + ' registros · tabla principal'"></span>
+            </a>
+            <a th:href="@{/bandas/escenarios}" class="tarjeta-entidad">
+                Escenarios
+                <span class="autor" th:text="${totalEscenario} + ' registros · tabla secundaria'"></span>
+            </a>
+            <a th:href="@{/bandas/bandas-escenarios}" class="tarjeta-entidad">
+                Bandas en escenarios
+                <span class="autor" th:text="${totalBandaEscenario} + ' registros · bandas ↔ escenarios'"></span>
+            </a>
+            <a th:href="@{/bandas/instrumentos-banda}" class="tarjeta-entidad">
+                Instrumentos de bandas
+                <span class="autor" th:text="${totalInstrumentoBanda} + ' registros · bandas ↔ instrumentos (Lucía)'"></span>
+            </a>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{bandas/fragmentos :: pie}"></footer>
+</body>
+</html>

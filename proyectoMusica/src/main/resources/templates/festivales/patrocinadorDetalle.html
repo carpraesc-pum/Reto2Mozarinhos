@@ -23,7 +23,6 @@
                 <h1 th:text="${patrocinador.nombre}"></h1>
 
                 <div class="datos">
-                    <div class="dato"><span>ID</span><strong th:text="${patrocinador.id}"></strong></div>
                     <div class="dato"><span>País</span><strong th:text="${patrocinador.pais}"></strong></div>
                     <div class="dato"><span>Aportación anual</span><strong th:text="${#numbers.formatDecimal(patrocinador.aportacionAnual, 1, 'POINT', 2, 'COMMA')} + ' €'"></strong></div>
                 </div>

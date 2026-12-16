@@ -7,7 +7,7 @@ package com.mozarinhos.proyectoMusica.festivales.model
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
-// Tabla  intermedia nueva FESTIVALES_BANDAS (mi principal - principal de Fabio).
+// Tabla intermedia nueva festival_banda (mi principal - principal de Fabio).
 // Clave primaria compuesta: (id_festival, id_banda).
 data class FestivalBanda(
     var idFestival: Int = 0,

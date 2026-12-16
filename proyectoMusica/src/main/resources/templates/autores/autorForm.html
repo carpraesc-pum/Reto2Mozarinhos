@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+  @author: Lucas Palermo Andreu
+  Autores_Clasicos, Auditorios, Auditorios_Autores_Clasicos, Auditorios_Festivales
+  Formulario de alta y edición (th:object + th:field). El ID va oculto
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{autores/fragmentos :: head(${titulo})}"></head>
+<body class="tema-autores">
+<header th:replace="~{autores/fragmentos :: cabecera}"></header>
+
+<main class="contenido estrecho">
+    <div class="contenedor">
+        <div class="titulo-pagina"><h1 th:text="${titulo}">Autor</h1></div>
+        <div class="aviso aviso-error" th:if="${error}" th:text="${error}"></div>
+
+        <form th:action="@{/autores/guardar}" th:object="${x}" method="post" class="ficha">
+            <!-- El ID va oculto: en una modificación no se puede cambiar -->
+            <input type="hidden" th:field="*{id}">
+
+            <div class="campo">
+                <label for="nombre">Nombre</label>
+                <input type="text" th:field="*{nombre}" required>
+            </div>
+            <div class="campo">
+                <label for="fechaNacimiento">Fecha de nacimiento</label>
+                <input type="date" th:field="*{fechaNacimiento}" required>
+            </div>
+            <div class="campo">
+                <label for="obrasFamosas">Obras famosas</label>
+                <textarea th:field="*{obrasFamosas}" required></textarea>
+            </div>
+            <div class="campo">
+                <label for="imagen">Foto</label>
+                <input type="text" th:field="*{imagen}">
+                <small>Nombre del archivo dentro de static/img/autores/</small>
+            </div>
+
+            <div class="botonera">
+                <a th:href="@{/autores}" class="boton boton-secundario">Cancelar</a>
+                <button type="submit" class="boton boton-guardar">Guardar</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{autores/fragmentos :: pie}"></footer>
+</body>
+</html>

@@ -4,7 +4,7 @@
  */
 package com.mozarinhos.proyectoMusica.festivales.model
 
-// Tabla  intermedia FESTIVALES_PATROCINADORES (principal - secundaria).
+// Tabla intermedia Festival_Patrocinador (principal - secundaria).
 // Clave primaria compuesta: (id_festival, id_patrocinador).
 data class FestivalPatrocinador(
     var idFestival: Int = 0,

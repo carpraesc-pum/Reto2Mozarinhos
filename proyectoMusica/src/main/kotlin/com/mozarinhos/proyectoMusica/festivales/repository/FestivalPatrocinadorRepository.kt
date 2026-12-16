@@ -14,7 +14,7 @@ import org.springframework.stereotype.Repository
 @Repository
 class FestivalPatrocinadorRepository(private val jdbcClient: JdbcClient) {
 
-    // RowMapper:  convierte cada fila del ResultSet en un objeto Kotlin
+    // RowMapper: convierte cada fila del ResultSet en un objeto Kotlin
     private val mapper = RowMapper<FestivalPatrocinador> { rs, _ ->
         FestivalPatrocinador(
             idFestival = rs.getInt("id_festival"),
@@ -30,7 +30,7 @@ class FestivalPatrocinadorRepository(private val jdbcClient: JdbcClient) {
             nombreFestival = rs.getString("nombre_festival"),
             idPatrocinador = rs.getInt("id_patrocinador"),
             nombrePatrocinador = rs.getString("nombre_patrocinador"),
-            sector = rs.getString("sector"),
+            sector = rs.getString("sector") ?: "",
             importe = rs.getDouble("importe")
         )
     }
@@ -42,9 +42,9 @@ class FestivalPatrocinadorRepository(private val jdbcClient: JdbcClient) {
             SELECT fp.id_festival, f.nombre AS nombre_festival,
                    fp.id_patrocinador, p.nombre AS nombre_patrocinador, p.sector,
                    fp.importe
-            FROM festivales_patrocinadores fp
+            FROM Festival_Patrocinador fp
             JOIN festivales f ON f.id = fp.id_festival
-            JOIN patrocinadores p ON p.id = fp.id_patrocinador
+            JOIN Patrocinador p ON p.id = fp.id_patrocinador
             ORDER BY f.nombre, p.nombre
             """
         )
@@ -58,9 +58,9 @@ class FestivalPatrocinadorRepository(private val jdbcClient: JdbcClient) {
             SELECT fp.id_festival, f.nombre AS nombre_festival,
                    fp.id_patrocinador, p.nombre AS nombre_patrocinador, p.sector,
                    fp.importe
-            FROM festivales_patrocinadores fp
+            FROM Festival_Patrocinador fp
             JOIN festivales f ON f.id = fp.id_festival
-            JOIN patrocinadores p ON p.id = fp.id_patrocinador
+            JOIN Patrocinador p ON p.id = fp.id_patrocinador
             WHERE fp.id_festival = :idFestival ORDER BY fp.importe DESC
             """
         )
@@ -75,9 +75,9 @@ class FestivalPatrocinadorRepository(private val jdbcClient: JdbcClient) {
             SELECT fp.id_festival, f.nombre AS nombre_festival,
                    fp.id_patrocinador, p.nombre AS nombre_patrocinador, p.sector,
                    fp.importe
-            FROM festivales_patrocinadores fp
+            FROM Festival_Patrocinador fp
             JOIN festivales f ON f.id = fp.id_festival
-            JOIN patrocinadores p ON p.id = fp.id_patrocinador
+            JOIN Patrocinador p ON p.id = fp.id_patrocinador
             WHERE fp.id_patrocinador = :idPatrocinador ORDER BY f.nombre
             """
         )
@@ -88,7 +88,7 @@ class FestivalPatrocinadorRepository(private val jdbcClient: JdbcClient) {
     // Busca una fila por su clave; devuelve null si no existe
     fun findById(idFestival: Int, idPatrocinador: Int): FestivalPatrocinador? =
         jdbcClient.sql(
-            "SELECT * FROM festivales_patrocinadores WHERE id_festival = :idFestival AND id_patrocinador = :idPatrocinador"
+            "SELECT * FROM Festival_Patrocinador WHERE id_festival = :idFestival AND id_patrocinador = :idPatrocinador"
         )
             .param("idFestival", idFestival)
             .param("idPatrocinador", idPatrocinador)
@@ -100,7 +100,7 @@ class FestivalPatrocinadorRepository(private val jdbcClient: JdbcClient) {
     fun insert(fp: FestivalPatrocinador): Int =
         jdbcClient.sql(
             """
-            INSERT INTO festivales_patrocinadores (id_festival, id_patrocinador, importe)
+            INSERT INTO Festival_Patrocinador (id_festival, id_patrocinador, importe)
             VALUES (:idFestival, :idPatrocinador, :importe)
             """
         )
@@ -113,7 +113,7 @@ class FestivalPatrocinadorRepository(private val jdbcClient: JdbcClient) {
     fun updateImporte(fp: FestivalPatrocinador): Int =
         jdbcClient.sql(
             """
-            UPDATE festivales_patrocinadores SET importe = :importe
+            UPDATE Festival_Patrocinador SET importe = :importe
             WHERE id_festival = :idFestival AND id_patrocinador = :idPatrocinador
             """
         )
@@ -125,7 +125,7 @@ class FestivalPatrocinadorRepository(private val jdbcClient: JdbcClient) {
     // Borra una relación concreta usando la clave compuesta (los 2 IDs)
     fun delete(idFestival: Int, idPatrocinador: Int): Int =
         jdbcClient.sql(
-            "DELETE FROM festivales_patrocinadores WHERE id_festival = :idFestival AND id_patrocinador = :idPatrocinador"
+            "DELETE FROM Festival_Patrocinador WHERE id_festival = :idFestival AND id_patrocinador = :idPatrocinador"
         )
             .param("idFestival", idFestival)
             .param("idPatrocinador", idPatrocinador)
@@ -133,17 +133,17 @@ class FestivalPatrocinadorRepository(private val jdbcClient: JdbcClient) {
 
     // Para no dejar huérfanos al borrar un festival o un patrocinador
     fun deleteByFestival(idFestival: Int): Int =
-        jdbcClient.sql("DELETE FROM festivales_patrocinadores WHERE id_festival = :idFestival")
+        jdbcClient.sql("DELETE FROM Festival_Patrocinador WHERE id_festival = :idFestival")
             .param("idFestival", idFestival)
             .update()
 
     // Borra todos los patrocinios de un patrocinador (para no dejar huérfanos)
     fun deleteByPatrocinador(idPatrocinador: Int): Int =
-        jdbcClient.sql("DELETE FROM festivales_patrocinadores WHERE id_patrocinador = :idPatrocinador")
+        jdbcClient.sql("DELETE FROM Festival_Patrocinador WHERE id_patrocinador = :idPatrocinador")
             .param("idPatrocinador", idPatrocinador)
             .update()
 
     // Vacía la tabla entera (se usa al reimportar el CSV)
     fun deleteAll(): Int =
-        jdbcClient.sql("DELETE FROM festivales_patrocinadores").update()
+        jdbcClient.sql("DELETE FROM Festival_Patrocinador").update()
 }

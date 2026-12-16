@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!--
+  @author: Lucas Palermo Andreu
+  Autores_Clasicos, Auditorios, Auditorios_Autores_Clasicos, Auditorios_Festivales
+  Alta (con <select> por nombre) o edición (solo atributos propios) de la intermedia auditorios_festivales
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{autores/fragmentos :: head(${titulo})}"></head>
+<body class="tema-autores">
+<header th:replace="~{autores/fragmentos :: cabecera}"></header>
+
+<main class="contenido estrecho">
+    <div class="contenedor">
+        <div class="titulo-pagina"><h1 th:text="${titulo}">Relación</h1></div>
+        <div class="aviso aviso-error" th:if="${error}" th:text="${error}"></div>
+
+        <!-- Alta: se elige cada registro por su nombre -->
+        <form th:unless="${modoEdicion}" th:action="@{/autores/auditorios-festivales/guardar}" th:object="${x}" method="post" class="ficha">
+            <div class="campo">
+                <label for="idAuditorio">Auditorio</label>
+                <select th:field="*{idAuditorio}" required>
+                    <option value="0">-- Elige --</option>
+                    <option th:each="o : ${opcionesIzq}" th:value="${o.id}" th:text="${o.nombre}"></option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="idFestival">Festival</label>
+                <select th:field="*{idFestival}" required>
+                    <option value="0">-- Elige --</option>
+                    <option th:each="o : ${opcionesDer}" th:value="${o.id}" th:text="${o.nombre}"></option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="conciertos">Nº de conciertos</label>
+                <input type="number" th:field="*{conciertos}" min="0" required>
+            </div>
+            <div class="botonera">
+                <a th:href="@{/autores/auditorios-festivales}" class="boton boton-secundario">Cancelar</a>
+                <button type="submit" class="boton boton-guardar">Guardar</button>
+            </div>
+        </form>
+
+        <!-- Edición: solo los atributos propios; los IDs van ocultos -->
+        <form th:if="${modoEdicion}" th:action="@{/autores/auditorios-festivales/actualizar}" th:object="${x}" method="post" class="ficha">
+            <input type="hidden" th:field="*{idAuditorio}">
+            <input type="hidden" th:field="*{idFestival}">
+            <div class="datos">
+                <div class="dato"><span>Auditorio</span><strong th:text="${nombreIzq}"></strong></div>
+                <div class="dato"><span>Festival</span><strong th:text="${nombreDer}"></strong></div>
+            </div>
+            <div class="campo">
+                <label for="conciertos">Nº de conciertos</label>
+                <input type="number" th:field="*{conciertos}" min="0" required>
+            </div>
+            <div class="botonera">
+                <a th:href="@{/autores/auditorios-festivales}" class="boton boton-secundario">Cancelar</a>
+                <button type="submit" class="boton boton-guardar">Guardar</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{autores/fragmentos :: pie}"></footer>
+</body>
+</html>

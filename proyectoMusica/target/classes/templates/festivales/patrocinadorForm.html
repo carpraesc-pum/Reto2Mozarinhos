@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!--
+  @author: Carlos Prada Escortell
+  Festivales, Patrocinadores, Festivales_Patrocinadores, Festivales_Bandas
+  Formulario de alta y edición de patrocinador. El ID va oculto
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{festivales/fragmentos :: head(${titulo})}"></head>
+<body class="tema-festivales">
+<header th:replace="~{festivales/fragmentos :: cabecera}"></header>
+
+<main class="contenido estrecho">
+    <div class="contenedor">
+        <div class="titulo-pagina"><h1 th:text="${titulo}">Patrocinador</h1></div>
+        <div class="aviso aviso-error" th:if="${error}" th:text="${error}"></div>
+
+        <form th:action="@{/festivales/patrocinadores/guardar}" th:object="${patrocinador}" method="post" class="ficha">
+            <input type="hidden" th:field="*{id}">
+
+            <div class="campo">
+                <label for="nombre">Nombre</label>
+                <input type="text" th:field="*{nombre}" required>
+            </div>
+            <div class="fila-dos">
+                <div class="campo">
+                    <label for="sector">Sector</label>
+                    <select th:field="*{sector}" required>
+                        <option value="">-- Elige sector --</option>
+                        <option th:each="s : ${sectores}" th:value="${s}" th:text="${s}"></option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="pais">País</label>
+                    <input type="text" th:field="*{pais}" required>
+                </div>
+            </div>
+            <div class="campo">
+                <label for="aportacionAnual">Aportación anual (€)</label>
+                <input type="number" th:field="*{aportacionAnual}" min="0" step="0.01" required>
+            </div>
+            <div class="campo">
+                <label for="foto">Foto</label>
+                <input type="text" th:field="*{foto}">
+                <small>Nombre del archivo dentro de static/img/festivales/patrocinadores/ (por ejemplo: vodafone.png)</small>
+            </div>
+
+            <div class="botonera">
+                <a th:href="@{/festivales/patrocinadores}" class="boton boton-secundario">Cancelar</a>
+                <button type="submit" class="boton boton-guardar">Guardar</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{festivales/fragmentos :: pie}"></footer>
+</body>
+</html>

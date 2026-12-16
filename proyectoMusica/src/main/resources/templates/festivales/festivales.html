@@ -36,7 +36,6 @@
             <table class="tabla">
                 <thead>
                 <tr>
-                    <th>ID</th>
                     <th>Nombre</th>
                     <th>Ciudad</th>
                     <th>Categoría</th>
@@ -47,7 +46,6 @@
                 </thead>
                 <tbody>
                 <tr th:each="f : ${festivales}">
-                    <td th:text="${f.id}"></td>
                     <td class="nombre-autor" th:text="${f.nombre}"></td>
                     <td th:text="${f.ciudad}"></td>
                     <td><span class="etiqueta" th:text="${f.categoria}"></span></td>

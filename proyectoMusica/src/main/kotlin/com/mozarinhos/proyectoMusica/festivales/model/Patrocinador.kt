@@ -4,8 +4,8 @@
  */
 package com.mozarinhos.proyectoMusica.festivales.model
 
-// MODELO:  representa una fila de la tabla. Solo guarda datos, no tiene lógica
-// Tabla secundaria PATROCINADORES.
+// MODELO: representa una fila de la tabla. Solo guarda datos, no tiene lógica
+// Tabla secundaria Patrocinador.
 data class Patrocinador(
     var id: Int = 0,
     var nombre: String = "",

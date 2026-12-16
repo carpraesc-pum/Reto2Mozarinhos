@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--
+  @author: Lucia Troncho Ortí
+  Instrumentos, Tiendas, Tiendas_Instrumentos, Tiendas_Patrocinadores
+  Detalle de un registro de tiendas con su foto y sus relaciones
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{instrumentos/fragmentos :: head(${x.nombre})}"></head>
+<body class="tema-instrumentos">
+<header th:replace="~{instrumentos/fragmentos :: cabecera}"></header>
+
+<main class="contenido estrecho">
+    <div class="contenedor">
+        <article class="detalle">
+            <img th:if="${!#strings.isEmpty(x.foto)}"
+                 th:src="@{/img/instrumentos/{f}(f=${x.foto})}"
+                 th:alt="${x.nombre}" class="detalle-foto"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="sin-foto" th:style="${#strings.isEmpty(x.foto)} ? '' : 'display: none;'">Sin imagen</div>
+
+            <div class="detalle-cuerpo">
+                <span class="etiqueta">Tienda</span>
+                <h1 th:text="${x.nombre}"></h1>
+
+                <div class="datos">
+                    <div class="dato"><span>Ciudad</span><strong th:text="${x.ciudad}"></strong></div>
+                    <div class="dato"><span>Año de apertura</span><strong th:text="${x.anioApertura}"></strong></div>
+                    <div class="dato"><span>Email</span><strong th:text="${x.email}"></strong></div>
+                </div>
+
+                <h3 style="margin-top: 22px">Instrumentos en tiendas</h3>
+                <p class="subtitulo" th:if="${relTiendaInstrumento.isEmpty()}">Sin registros relacionados.</p>
+                <div class="tabla-envoltorio" th:unless="${relTiendaInstrumento.isEmpty()}">
+                    <table class="tabla" style="min-width: 0">
+                        <thead><tr><th>Instrumento</th><th>Precio (€)</th><th>Stock</th></tr></thead>
+                        <tbody>
+                        <tr th:each="v : ${relTiendaInstrumento}"><td th:text="${v.nombreInstrumento}"></td><td th:text="${#numbers.formatDecimal(v.precio, 1, 'POINT', 2, 'COMMA')}"></td><td th:text="${v.stock}"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 style="margin-top: 22px">Patrocinios de tiendas</h3>
+                <p class="subtitulo" th:if="${relTiendaPatrocinador.isEmpty()}">Sin registros relacionados.</p>
+                <div class="tabla-envoltorio" th:unless="${relTiendaPatrocinador.isEmpty()}">
+                    <table class="tabla" style="min-width: 0">
+                        <thead><tr><th>Patrocinador</th><th>Importe (€)</th></tr></thead>
+                        <tbody>
+                        <tr th:each="v : ${relTiendaPatrocinador}"><td th:text="${v.nombrePatrocinador}"></td><td th:text="${#numbers.formatDecimal(v.importe, 1, 'POINT', 2, 'COMMA')}"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="botonera">
+                    <a th:href="@{/tiendas}" class="boton boton-secundario">Volver al listado</a>
+                    <a th:href="@{/tiendas/editar/{id}(id=${x.id})}" class="boton boton-editar">Editar</a>
+                </div>
+            </div>
+        </article>
+    </div>
+</main>
+
+<footer th:replace="~{instrumentos/fragmentos :: pie}"></footer>
+</body>
+</html>

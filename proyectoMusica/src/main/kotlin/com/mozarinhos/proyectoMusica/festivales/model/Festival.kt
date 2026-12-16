@@ -4,7 +4,7 @@
  */
 package com.mozarinhos.proyectoMusica.festivales.model
 
-// MODELO:  representa una fila de la tabla. Solo guarda datos, no tiene lógica
+// MODELO: representa una fila de la tabla. Solo guarda datos, no tiene lógica
 // Tabla principal FESTIVALES.
 // Todos los atributos tienen valor por defecto para que Spring pueda crear
 // un Festival vacío al rellenar el formulario (th:object / th:field).

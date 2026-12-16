@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!--
+  @author: Carlos Prada Escortell
+  Festivales, Patrocinadores, Festivales_Patrocinadores, Festivales_Bandas
+  Listado de patrocinadores + botones Importar CSV / Nuevo / Ver / Editar / Borrar
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{festivales/fragmentos :: head('Patrocinadores')}"></head>
+<body class="tema-festivales">
+<header th:replace="~{festivales/fragmentos :: cabecera}"></header>
+
+<main class="contenido">
+    <div class="contenedor">
+        <div class="titulo-pagina">
+            <div>
+                <h1>Patrocinadores</h1>
+                <p class="subtitulo" th:text="${patrocinadores.size()} + ' patrocinadores registrados'"></p>
+            </div>
+            <div>
+                <a th:href="@{/festivales/panel}" class="boton boton-secundario">Volver al panel</a>
+                <form th:action="@{/festivales/patrocinadores/importar}" method="post" style="display:inline"
+                      onsubmit="return confirm('Se reemplazarán los patrocinadores por los del CSV y se vaciarán los patrocinios. ¿Continuar?');">
+                    <button type="submit" class="boton">Importar CSV</button>
+                </form>
+                <a th:href="@{/festivales/patrocinadores/nuevo}" class="boton boton-principal">Nuevo patrocinador</a>
+            </div>
+        </div>
+
+        <th:block th:replace="~{festivales/fragmentos :: avisos}"></th:block>
+
+        <div class="aviso aviso-info" th:if="${patrocinadores.isEmpty()}">
+            No hay patrocinadores. Pulsa "Importar CSV" o crea uno nuevo.
+        </div>
+
+        <div class="tabla-envoltorio" th:unless="${patrocinadores.isEmpty()}">
+            <table class="tabla">
+                <thead>
+                <tr><th>Nombre</th><th>Sector</th><th>País</th><th>Aportación anual</th><th></th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="p : ${patrocinadores}">
+                    <td class="nombre-autor" th:text="${p.nombre}"></td>
+                    <td><span class="etiqueta" th:text="${p.sector}"></span></td>
+                    <td th:text="${p.pais}"></td>
+                    <td th:text="${#numbers.formatDecimal(p.aportacionAnual, 1, 'POINT', 2, 'COMMA')} + ' €'"></td>
+                    <td class="acciones">
+                        <a th:href="@{/festivales/patrocinadores/{id}(id=${p.id})}" class="boton boton-pequeno boton-ver">Ver</a>
+                        <a th:href="@{/festivales/patrocinadores/editar/{id}(id=${p.id})}" class="boton boton-pequeno boton-editar">Editar</a>
+                        <a th:href="@{/festivales/patrocinadores/borrar/{id}(id=${p.id})}" class="boton boton-pequeno boton-borrar">Borrar</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{festivales/fragmentos :: pie}"></footer>
+</body>
+</html>

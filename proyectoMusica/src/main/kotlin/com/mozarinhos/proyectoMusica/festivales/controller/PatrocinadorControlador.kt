@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.servlet.mvc.support.RedirectAttributes
 
-// CONTROLADOR:  recibe las peticiones del navegador (URLs), llama al servicio y elige qué plantilla HTML mostrar
+// CONTROLADOR: recibe las peticiones del navegador (URLs), llama al servicio y elige qué plantilla HTML mostrar
 @Controller
 class PatrocinadorControlador(private val patrocinadorService: PatrocinadorService) {
 
@@ -31,7 +31,7 @@ class PatrocinadorControlador(private val patrocinadorService: PatrocinadorServi
     fun importar(redirect: RedirectAttributes): String {
         try {
             val total = patrocinadorService.importarCsv()
-            redirect.addFlashAttribute("mensaje", "Importados $total patrocinadores desde el CSV. Se han vaciado los patrocinios para no dejar datos huérfanos.")
+            redirect.addFlashAttribute("mensaje", "Importados $total patrocinadores desde el CSV. Se han vaciado los patrocinios de festivales y tiendas para no dejar datos huérfanos.")
         } catch (e: Exception) {
             redirect.addFlashAttribute("error", "No se pudo importar el CSV: ${e.message}")
         }
@@ -108,7 +108,7 @@ class PatrocinadorControlador(private val patrocinadorService: PatrocinadorServi
         model.addAttribute("mensaje", "¿Seguro que quieres borrar el patrocinador \"${patrocinador.nombre}\"?")
         model.addAttribute(
             "detalle",
-            "También se borrarán sus ${patrocinadorService.contarPatrocinios(patrocinador.id)} patrocinio(s) para no dejar registros huérfanos."
+            "También se borrarán sus ${patrocinadorService.contarPatrocinios(patrocinador.id)} patrocinio(s) (con festivales y con tiendas) para no dejar registros huérfanos."
         )
         model.addAttribute("accion", "/festivales/patrocinadores/borrar/${patrocinador.id}")
         model.addAttribute("volver", "/festivales/patrocinadores")

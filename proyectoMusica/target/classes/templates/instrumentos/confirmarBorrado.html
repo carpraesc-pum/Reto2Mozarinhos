@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!--
+  @author: Lucia Troncho Ortí
+  Instrumentos, Tiendas, Tiendas_Instrumentos, Tiendas_Patrocinadores
+  Página común de confirmación antes de borrar (el borrado se envía por POST)
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{instrumentos/fragmentos :: head(${titulo})}"></head>
+<body class="tema-instrumentos">
+<header th:replace="~{instrumentos/fragmentos :: cabecera}"></header>
+
+<main class="contenido estrecho">
+    <div class="contenedor">
+        <div class="ficha error-caja">
+            <div class="clave">?</div>
+            <h1 th:text="${titulo}">Borrar</h1>
+            <p th:text="${mensaje}"></p>
+            <p class="subtitulo" th:text="${detalle}"></p>
+            <form th:action="@{${accion}}" method="post">
+                <div class="botonera" style="justify-content: center">
+                    <a th:href="@{${volver}}" class="boton boton-secundario">Cancelar</a>
+                    <button type="submit" class="boton boton-borrar">Sí, borrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{instrumentos/fragmentos :: pie}"></footer>
+</body>
+</html>

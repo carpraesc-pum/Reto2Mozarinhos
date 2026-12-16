@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!--
+  @author: Lucas Palermo Andreu
+  Autores_Clasicos, Auditorios, Auditorios_Autores_Clasicos, Auditorios_Festivales
+  Listado de la intermedia auditorios_autores_clasicos (JOIN: nombres, no IDs)
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{autores/fragmentos :: head('Conciertos')}"></head>
+<body class="tema-autores">
+<header th:replace="~{autores/fragmentos :: cabecera}"></header>
+
+<main class="contenido">
+    <div class="contenedor">
+        <div class="titulo-pagina">
+            <div>
+                <h1>Conciertos</h1>
+                <p class="subtitulo">Autor ↔ Auditorio</p>
+            </div>
+            <div>
+                <a th:href="@{/autores/panel}" class="boton boton-secundario">Volver al panel</a>
+                <a th:href="@{/autores/conciertos/nuevo}" class="boton boton-principal">Nueva relación</a>
+            </div>
+        </div>
+
+        <th:block th:replace="~{autores/fragmentos :: avisos}"></th:block>
+
+        <div class="aviso aviso-info" th:if="${lista.isEmpty()}">No hay relaciones registradas.</div>
+
+        <div class="tabla-envoltorio" th:unless="${lista.isEmpty()}">
+            <table class="tabla">
+                <thead><tr><th>Autor</th><th>Auditorio</th><th>Obra interpretada</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="r : ${lista}">
+                    <td class="nombre-autor" th:text="${r.nombreAutor}"></td>
+                    <td th:text="${r.nombreAuditorio}"></td>
+                    <td th:text="${r.obraInterpretada}"></td>
+                    <td class="acciones">
+                        <a th:href="@{/autores/conciertos/editar/{a}/{b}(a=${r.idAutor},b=${r.idAuditorio})}" class="boton boton-pequeno boton-editar">Editar</a>
+                        <a th:href="@{/autores/conciertos/borrar/{a}/{b}(a=${r.idAutor},b=${r.idAuditorio})}" class="boton boton-pequeno boton-borrar">Borrar</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{autores/fragmentos :: pie}"></footer>
+</body>
+</html>

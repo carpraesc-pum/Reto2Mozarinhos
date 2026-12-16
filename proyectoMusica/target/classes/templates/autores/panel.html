@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+  @author: Lucas Palermo Andreu
+  Autores_Clasicos, Auditorios, Auditorios_Autores_Clasicos, Auditorios_Festivales
+  Panel de gestión: acceso a las 4 tablas y botón del informe PDF
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{autores/fragmentos :: head('Panel de gestión')}"></head>
+<body class="tema-autores">
+<header th:replace="~{autores/fragmentos :: cabecera}"></header>
+
+<main class="contenido">
+    <div class="contenedor">
+        <div class="titulo-pagina">
+            <div>
+                <h1>Panel de gestión</h1>
+                <p class="subtitulo">Lucas Palermo Andreu · Autores_Clasicos, Auditorios, Auditorios_Autores_Clasicos, Auditorios_Festivales</p>
+            </div>
+            <div>
+                <a th:href="@{/}" class="boton boton-secundario">Volver al inicio</a>
+                <a th:href="@{/autores/informe}" target="_blank" class="boton boton-principal">Generar informe PDF</a>
+            </div>
+        </div>
+
+        <div class="tarjetas">
+            <a th:href="@{/autores}" class="tarjeta-entidad">
+                Autores clásicos
+                <span class="autor" th:text="${totalAutor} + ' registros · tabla principal'"></span>
+            </a>
+            <a th:href="@{/autores/auditorios}" class="tarjeta-entidad">
+                Auditorios
+                <span class="autor" th:text="${totalAuditorio} + ' registros · tabla secundaria'"></span>
+            </a>
+            <a th:href="@{/autores/conciertos}" class="tarjeta-entidad">
+                Conciertos
+                <span class="autor" th:text="${totalAutorAuditorio} + ' registros · autores ↔ auditorios'"></span>
+            </a>
+            <a th:href="@{/autores/auditorios-festivales}" class="tarjeta-entidad">
+                Auditorios en festivales
+                <span class="autor" th:text="${totalAuditorioFestival} + ' registros · auditorios ↔ festivales (Carlos)'"></span>
+            </a>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{autores/fragmentos :: pie}"></footer>
+</body>
+</html>
