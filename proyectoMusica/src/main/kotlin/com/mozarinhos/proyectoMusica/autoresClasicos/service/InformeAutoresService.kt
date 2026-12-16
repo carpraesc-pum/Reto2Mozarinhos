@@ -70,7 +70,7 @@ class InformeAutoresService(
         val celdaLogo = PdfPCell()
         celdaLogo.border = Rectangle.NO_BORDER
         celdaLogo.verticalAlignment = Element.ALIGN_MIDDLE
-        val bytesLogo = ClassPathResource("static/img/autores/logo_autores.png").inputStream.use { it.readBytes() }
+        val bytesLogo = ClassPathResource("static/img/autores/logo_autores.jpg").inputStream.use { it.readBytes() }
         val logo = Image.getInstance(bytesLogo)
         logo.scaleToFit(64f, 64f)
         celdaLogo.addElement(logo)
